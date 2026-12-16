@@ -1,0 +1,1693 @@
+:root {
+    --black: #111211;
+    --panel: #202120;
+    --wood: #493020;
+    --cream: #e8dcc4;
+    --amber: #d49a52;
+    --red: #9b342d;
+    --trioxin-dark: #20291b;
+    --trioxin-panel: #303b25;
+    --trioxin-text: #e0e8cc;
+    --trioxin-green: #a4c639;
+    --trioxin-border: #627c35;
+    --muted: #a99f8e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--cream);
+    font: 16px/1.6 'Trebuchet MS', Arial, sans-serif;
+    background:
+        repeating-linear-gradient(
+            3deg,
+            transparent 0 5px,
+            #0002 6px 7px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #332015 0 13px,
+            #493020 15px 32px,
+            #3b2619 34px 48px,
+            #533522 50px 65px
+        );
+    min-height: 100vh;
+}
+
+/* Main application shell */
+
+.shell {
+    max-width: 1140px;
+    margin: 38px auto;
+    padding: 18px;
+    background: #141414;
+    border: 7px solid #252525;
+    border-radius: 14px;
+    box-shadow:
+        0 22px 55px #000b,
+        inset 0 0 0 2px #444;
+}
+
+/* Header and branding */
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 20px 24px;
+    border-bottom: 2px solid #414141;
+}
+
+.brand {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    letter-spacing: .09em;
+    line-height: 1;
+    text-transform: uppercase;
+    text-shadow: 3px 3px var(--trioxin-dark);
+}
+
+.brand small {
+    display: block;
+    color: var(--amber);
+    font: 12px/1.5 'Courier New', monospace;
+    letter-spacing: .27em;
+    text-shadow: none;
+}
+
+.status {
+    font: 13px 'Courier New', monospace;
+    color: var(--amber);
+    text-align: right;
+}
+
+.led {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e75a36;
+    box-shadow: 0 0 10px #e75a36;
+    margin-right: 8px;
+}
+
+/* Navigation */
+
+.nav {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    background: linear-gradient(#313131, #1b1b1b);
+    border-bottom: 3px solid #080808;
+}
+
+.nav a {
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: .12em;
+    padding: 10px 17px;
+    border-radius: 3px;
+    box-shadow: 0 3px 0 #090909;
+}
+
+
+/* Main content */
+
+.content {
+    padding: 30px 25px 36px;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3 {
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-weight: normal;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin: 0 0 12px;
+}
+
+h2 {
+    font-size: 1.65rem;
+    color: var(--amber);
+    margin: 0 0 14px;
+}
+
+h3 {
+    font-size: 1.15rem;
+    margin: 8px 0;
+}
+
+.eyebrow {
+    font: 12px 'Courier New', monospace;
+    letter-spacing: .2em;
+    color: var(--amber);
+    text-transform: uppercase;
+}
+
+.lead {
+    font-size: 1.12rem;
+    color: #d5c9b6;
+    max-width: 68ch;
+}
+
+/* Home page hero */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 30px;
+    align-items: center;
+    padding: 18px 0 32px;
+}
+
+.hero-art {
+    min-height: 300px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(
+            circle at 55% 40%,
+            var(--trioxin-panel),
+            #171717 65%
+        );
+    border: 1px solid #4b4b4b;
+    box-shadow: inset 0 0 35px #0009;
+    padding: 25px;
+}
+
+/* VHS cassette illustration */
+
+.tape {
+    width: min(100%, 350px);
+    aspect-ratio: 1.55;
+    background: linear-gradient(160deg, #323232, #090909);
+    border: 9px ridge #3b3b3b;
+    border-radius: 9px;
+    box-shadow: 15px 18px 22px #0009;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    transform: rotate(-5deg);
+}
+
+.tape .tape-label {
+    background: #d9c9a5;
+    color: #211b17;
+    text-align: center;
+    padding: 8px 3px;
+    font: bold 16px 'Courier New', monospace;
+    letter-spacing: .08em;
+    border-top: 4px solid var(--trioxin-border);
+    border-bottom: 4px solid var(--trioxin-border);
+}
+
+.reels {
+    display: flex;
+    justify-content: space-around;
+}
+
+.reel {
+    width: 70px;
+    height: 70px;
+    border: 12px solid #161616;
+    background:
+        repeating-conic-gradient(
+            #777 0 15deg,
+            #252525 16deg 45deg
+        );
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #555;
+}
+
+/* Section headings and links */
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #5c4d3b;
+    margin: 10px 0 20px;
+    padding-bottom: 8px;
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+.text-link {
+    color: var(--amber);
+}
+
+/* Movie collection grid */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.movie {
+    padding: 12px;
+    box-shadow: 0 5px 0 #0c0c0c;
+}
+
+/* VHS cover artwork */
+
+.cover {
+    aspect-ratio: 2 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    background: #151515;
+    border: 6px solid #151515;
+    box-shadow:
+        inset 0 0 0 2px #ffffff19,
+        4px 6px 12px #0008;
+    overflow: hidden;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* VHS cover hover effect */
+
+.movie .cover {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.movie a:hover .cover {
+    transform: translateY(-4px);
+    box-shadow: 5px 10px 18px #000b;
+}
+
+/* Movie titles and descriptions */
+
+.movie p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 3px 0;
+}
+
+.movie a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.movie a:hover h3 {
+    color: var(--amber);
+}
+
+.movie h3 {
+    min-height: 2.5em;
+}
+
+/* Informational notes */
+
+.note {
+    background: #28231f;
+    border-left: 4px solid var(--trioxin-border);
+    padding: 16px 20px;
+    margin-top: 26px;
+}
+
+/* Movie spotlight page */
+
+.details {
+    display: grid;
+    grid-template-columns: minmax(220px, 340px) 1fr;
+    gap: 32px;
+}
+
+.details .cover {
+    min-height: 460px;
+}
+
+/* Movie facts */
+
+.facts {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 8px 18px;
+    margin: 22px 0;
+}
+
+.facts dt {
+    color: var(--amber);
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.facts dd {
+    margin: 0;
+}
+
+/* Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    color: #9d998f;
+    font: 12px 'Courier New', monospace;
+    border-top: 2px solid #444;
+}
+
+.footer a {
+    color: var(--amber);
+}
+
+/* Tablet and mobile layouts */
+
+@media (max-width: 720px) {
+    .shell {
+        margin: 0;
+        border-width: 3px;
+        border-radius: 0;
+        padding: 7px;
+    }
+
+    .top {
+        padding: 12px 9px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    .content {
+        padding: 20px 13px;
+    }
+
+    .hero,
+    .details {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .details .cover {
+        min-height: 0;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .movie {
+        padding: 8px;
+    }
+
+    .cover {
+        padding: 6px;
+    }
+
+    .movie h3 {
+        font-size: 1rem;
+    }
+
+    .nav a {
+        flex: 1;
+        text-align: center;
+        padding: 9px 6px;
+        font-size: 11px;
+    }
+}
+
+/* Small mobile screens */
+
+@media (max-width: 390px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand {
+        font-size: 1.9rem;
+    }
+}
+
+/* =========================================================
+   Week 3 · jQuery Mobile lists and suggestion form
+   Scoped to .vault-page so the original pages stay as they are.
+   ========================================================= */
+
+/* Let the woodgrain body show around the shell */
+
+.vault-page.ui-page {
+    background: transparent;
+    background-color: transparent;
+    color: var(--cream);
+    text-shadow: none;
+}
+
+body.ui-mobile-viewport.ui-overlay-a,
+body.ui-mobile-viewport.ui-overlay-c {
+    background:
+        repeating-linear-gradient(
+            3deg,
+            transparent 0 5px,
+            #0002 6px 7px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #332015 0 13px,
+            #493020 15px 32px,
+            #3b2619 34px 48px,
+            #533522 50px 65px
+        );
+    color: var(--cream);
+}
+
+/* Keep the branded header and footer when jQuery Mobile enhances them */
+
+.vault-page header.top.ui-header,
+.vault-page footer.footer.ui-footer {
+    text-shadow: none;
+    font-weight: normal;
+    border-radius: 0;
+}
+
+.vault-page header.top.ui-header {
+    border-width: 0 0 2px;
+    border-bottom: 2px solid #414141;
+    padding: 16px 20px 24px;
+}
+
+.vault-page footer.footer.ui-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-width: 2px 0 0;
+    border-top: 2px solid #444;
+    padding: 15px 20px;
+    font: 12px 'Courier New', monospace;
+    text-align: left;
+}
+
+.vault-page main.content.ui-content {
+    padding: 30px 25px 36px;
+    text-shadow: none;
+}
+
+.vault-page .nav a {
+    font-weight: normal;
+    text-shadow: none;
+}
+
+.nav a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+/* Shared resource lists */
+
+.vault-page .resource-list.ui-listview-inset,
+.vault-page .resource-list.ui-listview {
+    margin: 0 0 8px;
+    border-radius: 3px;
+    box-shadow: 0 5px 0 #0c0c0c;
+}
+
+.vault-page .resource-list.ui-listview > li,
+.vault-page .resource-list.ui-listview > li.ui-li-static,
+.vault-page .resource-list.ui-listview > li > .ui-btn {
+    text-shadow: none;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 1.45;
+    white-space: normal;
+}
+
+.vault-page .resource-list.ui-listview > li > .ui-btn {
+    min-height: 44px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+
+.vault-page .resource-list .ui-btn:after {
+    background-color: rgba(212, 154, 82, 0.35);
+}
+
+.vault-page .list-note {
+    color: #cfc3b0;
+    margin: -4px 0 12px;
+    max-width: 68ch;
+}
+
+/* Ordered timeline: listview removes native markers, so count them here */
+
+.vault-page .timeline-list {
+    counter-reset: vault-timeline;
+    list-style: none;
+}
+
+.vault-page .timeline-list > li {
+    counter-increment: vault-timeline;
+    position: relative;
+    padding-left: 2.8em;
+    min-height: 44px;
+}
+
+.vault-page .timeline-list > li::before {
+    content: counter(vault-timeline) ".";
+    position: absolute;
+    left: 0.85em;
+    top: 0.72em;
+    color: var(--amber);
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+.vault-page .subgenre-list > li {
+    min-height: 44px;
+}
+
+/* Two-column pair. The catalog stays full width below them. */
+
+.resource-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
+    margin: 32px 0 8px;
+}
+
+.resource-columns > section {
+    min-width: 0;
+}
+
+.catalog-section {
+    margin-top: 32px;
+}
+
+.vault-page .catalog-list .entry-title,
+.vault-page .catalog-list .entry-meta {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.vault-page .catalog-list .entry-title {
+    color: var(--cream);
+    font-size: 1.05rem;
+}
+
+.vault-page .catalog-list .entry-meta {
+    margin-top: 2px;
+    color: var(--amber);
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    letter-spacing: .04em;
+}
+
+/* Search field created by the listview filter */
+
+.vault-page .ui-filterable {
+    margin: 0 0 12px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.vault-page .ui-input-text,
+.vault-page .ui-input-search,
+.vault-page .suggestion-form .ui-input-text {
+    border-radius: 3px;
+    box-shadow: inset 0 1px 3px #0008;
+    text-shadow: none;
+}
+
+.vault-page .ui-input-text input,
+.vault-page .ui-input-search input,
+.vault-page textarea.ui-input-text {
+    text-shadow: none;
+    font: 16px/1.5 'Trebuchet MS', Arial, sans-serif;
+    min-height: 44px;
+}
+
+.vault-page textarea.ui-input-text {
+    min-height: 120px;
+}
+
+.vault-page .ui-input-text input::placeholder,
+.vault-page .ui-input-search input::placeholder,
+.vault-page textarea.ui-input-text::placeholder {
+    color: #cfc3b0;
+    opacity: 1;
+}
+
+/* Movie suggestion form */
+
+.suggestion-form {
+    max-width: 640px;
+    margin-top: 22px;
+    padding: 18px 18px 22px;
+    box-shadow: 0 5px 0 #0c0c0c;
+}
+
+.suggestion-form .required-note {
+    margin: 0 0 8px;
+    color: #cfc3b0;
+    font: 12px 'Courier New', monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.suggestion-form label {
+    display: block;
+    margin: 16px 0 6px;
+    color: var(--amber);
+    font: 13px 'Courier New', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.suggestion-form abbr {
+    color: #e7b2a4;
+    text-decoration: none;
+    border: 0;
+}
+
+.suggestion-form .optional {
+    margin-left: 8px;
+    color: #cfc3b0;
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+.suggestion-form .field-hint {
+    margin: 6px 0 0;
+    color: #cfc3b0;
+    font-size: 13px;
+}
+
+.suggestion-form .field.is-invalid .ui-input-text,
+.suggestion-form .field.is-invalid .ui-select .ui-btn {
+    border-color: var(--red);
+    box-shadow: inset 0 1px 3px #0008, 0 0 0 1px var(--red);
+}
+
+.vault-page .ui-select .ui-btn {
+    border-radius: 3px;
+    box-shadow: inset 0 1px 3px #0008;
+    text-align: left;
+    text-shadow: none;
+    font-weight: normal;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+    min-height: 44px;
+}
+
+
+.vault-page .ui-select .ui-btn:after {
+    background-color: rgba(212, 154, 82, 0.35);
+}
+
+/* VCR-style submit control */
+
+.vault-page .vcr-submit.ui-btn {
+    display: block;
+    width: 100%;
+    margin: 18px 0 0;
+    padding: 14px 18px;
+    border-top: 4px solid var(--trioxin-border);
+    border-radius: 3px;
+    box-shadow: 0 4px 0 #090909;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-shadow: none;
+    min-height: 48px;
+}
+
+
+.vault-page .vcr-submit.ui-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #090909;
+}
+
+.form-message:empty {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.form-message:not(:empty) {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #28231f;
+    color: var(--cream);
+    overflow-wrap: anywhere;
+}
+
+.form-message.error:not(:empty) {
+    border-left: 4px solid var(--red);
+}
+
+.form-message.success:not(:empty) {
+    border-left: 4px solid var(--amber);
+}
+
+.form-message ul {
+    margin: 0;
+    padding-left: 1.15em;
+}
+
+/* Keyboard focus on the enhanced controls */
+
+.vault-page .ui-btn:focus,
+.vault-page .ui-focus,
+.vault-page input:focus,
+.vault-page textarea:focus,
+.vault-page select:focus {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    /* Compact label spacing for eight navigation items. */
+    .nav a {
+        padding: 11px 8px;
+        letter-spacing: .06em;
+    }
+
+    .resource-columns {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .vault-page header.top.ui-header {
+        padding: 12px 9px;
+    }
+
+    .vault-page main.content.ui-content {
+        padding: 20px 13px;
+    }
+
+    .suggestion-form {
+        padding: 14px 12px 18px;
+    }
+}
+
+/* =========================================================
+   Week 3 bonus · special features inside one HTML document
+   Scoped to .vault-page. The original rules above stay as they are.
+   ========================================================= */
+
+/* Landing-page entries. Fragment links, enhanced only by our own styles. */
+
+.bonus-nav {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.vault-page a.bonus-panel,
+.vault-page a.bonus-panel:visited {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "kicker arrow"
+        "title arrow"
+        "text arrow";
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 4px;
+    padding: 20px 22px;
+    border-top: 4px solid var(--trioxin-border);
+    border-radius: 0;
+    box-shadow: 0 5px 0 #0c0c0c;
+    color: var(--cream);
+    font-weight: normal;
+    text-decoration: none;
+    text-shadow: none;
+    min-height: 44px;
+}
+
+.vault-page a.bonus-panel .bonus-kicker {
+    grid-area: kicker;
+}
+
+.vault-page a.bonus-panel h2 {
+    grid-area: title;
+    margin: 0;
+}
+
+.vault-page a.bonus-panel p {
+    grid-area: text;
+    margin: 4px 0 0;
+    color: #d5c9b6;
+    max-width: 62ch;
+}
+
+.bonus-kicker {
+    font: 12px 'Courier New', monospace;
+    letter-spacing: .16em;
+    color: var(--amber);
+    text-transform: uppercase;
+}
+
+.bonus-go {
+    grid-area: arrow;
+    color: var(--amber);
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    letter-spacing: 0;
+    line-height: 1;
+}
+
+.vault-page a.bonus-panel:hover,
+.vault-page a.bonus-panel:focus {
+    border-color: var(--trioxin-green);
+    color: var(--cream);
+}
+
+.vault-page a.bonus-panel:hover h2,
+.vault-page a.bonus-panel:focus h2 {
+    color: var(--amber);
+}
+
+.vault-page a.bonus-panel:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+}
+
+/* Shared panels for the three feature sections */
+
+.feature-stack,
+.era-stack,
+.director-grid {
+    display: grid;
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.info-panel {
+    box-shadow: 0 5px 0 #0c0c0c;
+    padding: 16px 18px 18px;
+    min-width: 0;
+}
+
+.info-panel h2 {
+    margin: 0 0 8px;
+}
+
+.info-panel p {
+    margin: 0;
+    color: #d5c9b6;
+}
+
+.feature-block {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.feature-block .cover {
+    width: 100%;
+}
+
+.director-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.director-card {
+    border-top: 4px solid var(--trioxin-border);
+}
+
+.director-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+.info-panel .film-label {
+    margin: 0 0 6px;
+    color: var(--amber);
+    font: 12px 'Courier New', monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.film-list {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    color: var(--cream);
+    font: 14px/1.5 'Courier New', monospace;
+}
+
+.film-list li + li {
+    margin-top: 2px;
+}
+
+/* VCR-style control. Matches the main navigation buttons. */
+
+.feature-toolbar {
+    margin: 0 0 18px;
+}
+
+.vault-page a.feature-back.ui-btn {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 10px 18px 10px 2.6em;
+    border-radius: 3px;
+    box-shadow: 0 3px 0 #090909;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-shadow: none;
+    text-decoration: none;
+    min-height: 44px;
+}
+
+
+.vault-page a.feature-back.ui-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #090909;
+}
+
+.vault-page a.feature-back.ui-btn:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+}
+
+/* Keep the back icon readable on both the dark control and the amber hover. */
+
+.vault-page a.feature-back.ui-btn:after {
+    background-color: rgba(232, 220, 196, 0.18);
+}
+
+.vault-page a.feature-back.ui-btn:hover:after,
+.vault-page a.feature-back.ui-btn:focus:after {
+    background-color: rgba(21, 21, 21, 0.18);
+}
+
+@media (max-width: 720px) {
+    .vault-page a.bonus-panel,
+    .vault-page a.bonus-panel:visited {
+        padding: 16px;
+        column-gap: 12px;
+    }
+
+    .feature-block,
+    .director-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .director-card:last-child:nth-child(odd) {
+        grid-column: auto;
+    }
+
+    .feature-block .cover {
+        width: min(100%, 200px);
+        justify-self: center;
+    }
+}
+
+/* =========================================================
+   Week 3 project · personal watchlist
+   Scoped to .vault-page. Reuses existing form, list, and note styles.
+   ========================================================= */
+
+.watchlist-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 22px 0 18px;
+}
+
+.watchlist-stat {
+    border-top: 4px solid var(--trioxin-border);
+    box-shadow: 0 5px 0 #0c0c0c;
+    padding: 14px 12px 16px;
+    text-align: center;
+    min-width: 0;
+}
+
+.watchlist-stat-label {
+    display: block;
+    color: var(--amber);
+    font: 12px 'Courier New', monospace;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.watchlist-stat-value {
+    display: block;
+    margin-top: 6px;
+    color: var(--cream);
+    font-family: Impact, 'Arial Narrow', sans-serif;
+    font-size: 2rem;
+    letter-spacing: .06em;
+    line-height: 1;
+}
+
+.watchlist-toolbar {
+    margin: 0 0 18px;
+}
+
+.watchlist-toolbar .vcr-submit.ui-btn,
+.watchlist-empty .vcr-submit.ui-btn {
+    display: inline-block;
+    width: auto;
+    min-width: min(100%, 280px);
+    margin: 0;
+}
+
+.watchlist-empty {
+    margin: 18px 0 22px;
+    padding: 18px 20px 20px;
+    background: #292724;
+    border: 1px solid #514638;
+    border-left: 4px solid var(--amber);
+    box-shadow: 0 5px 0 #0c0c0c;
+}
+
+.watchlist-empty[hidden] {
+    display: none !important;
+}
+
+.watchlist-empty p {
+    margin: 0 0 16px;
+    color: #d5c9b6;
+    max-width: 62ch;
+}
+
+.vault-page .watchlist-list.ui-listview > li.watchlist-item {
+    padding: 14px 14px 12px;
+    white-space: normal;
+}
+
+.watchlist-entry {
+    min-width: 0;
+}
+
+.vault-page .watchlist-list .watchlist-status-icon.ui-btn {
+    margin: 0 0 10px;
+    border-radius: 3px;
+    box-shadow: none;
+    text-shadow: none;
+    font: 12px 'Courier New', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    min-height: 36px;
+}
+
+.vault-page .watchlist-list .watchlist-status-icon.ui-btn:after {
+    background-color: rgba(212, 154, 82, 0.35);
+}
+
+.vault-page .watchlist-list .watchlist-entry-title {
+    margin: 0 0 6px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.vault-page .watchlist-list .watchlist-entry-meta,
+.vault-page .watchlist-list .watchlist-entry-status,
+.vault-page .watchlist-list .watchlist-entry-notes {
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-weight: normal;
+}
+
+.vault-page .watchlist-list .watchlist-entry-meta {
+    color: var(--amber);
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    letter-spacing: .04em;
+}
+
+.vault-page .watchlist-list .watchlist-entry-status {
+    margin-top: 6px;
+    color: #cfc3b0;
+    font-size: 0.92rem;
+}
+
+.vault-page .watchlist-list .watchlist-entry-notes {
+    margin-top: 8px;
+    color: #d5c9b6;
+    font-size: 0.95rem;
+}
+
+.watchlist-priority {
+    color: var(--cream);
+}
+
+.watchlist-priority.priority-high {
+    color: var(--amber);
+}
+
+.watchlist-priority.priority-low {
+    color: var(--muted);
+}
+
+.watchlist-status.is-watched {
+    color: var(--trioxin-green);
+}
+
+.watchlist-status.is-unwatched {
+    color: #e7b2a4;
+}
+
+.watchlist-actions {
+    margin: 12px 0 0;
+    padding: 0;
+    background: transparent;
+    border-top: 0;
+}
+
+.vault-page .watchlist-actions .ui-btn {
+    border-radius: 3px;
+    box-shadow: 0 2px 0 #090909;
+    text-shadow: none;
+    font-weight: normal;
+    letter-spacing: .04em;
+    min-height: 44px;
+}
+
+
+.vault-page .watchlist-actions .ui-btn:after {
+    background-color: rgba(232, 220, 196, 0.18);
+}
+
+.vault-page .watchlist-actions .ui-btn:hover:after,
+.vault-page .watchlist-actions .ui-btn:focus:after {
+    background-color: rgba(21, 21, 21, 0.18);
+}
+
+/* Radio and checkbox groups on the watchlist form */
+
+.watchlist-form fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.watchlist-form legend {
+    display: block;
+    margin: 16px 0 6px;
+    color: var(--amber);
+    font: 13px 'Courier New', monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.vault-page .watchlist-form .ui-controlgroup {
+    margin: 0;
+}
+
+.vault-page .watchlist-form .ui-radio .ui-btn,
+.vault-page .watchlist-form .ui-checkbox .ui-btn {
+    text-shadow: none;
+    font-weight: normal;
+    min-height: 44px;
+}
+
+.vault-page .watchlist-form .ui-radio .ui-btn.ui-btn-active,
+.vault-page .watchlist-form .ui-checkbox .ui-btn.ui-btn-active {
+    text-shadow: none;
+}
+
+.vault-page .watchlist-form .ui-radio .ui-btn:after,
+.vault-page .watchlist-form .ui-checkbox .ui-btn:after {
+    background-color: rgba(212, 154, 82, 0.35);
+}
+
+.watchlist-form .field.is-invalid .ui-controlgroup {
+    box-shadow: 0 0 0 1px var(--red);
+}
+
+@media (max-width: 720px) {
+    .watchlist-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .watchlist-toolbar .vcr-submit.ui-btn,
+    .watchlist-empty .vcr-submit.ui-btn {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .vault-page .watchlist-actions .ui-controlgroup-controls {
+        display: block;
+    }
+
+    .vault-page .watchlist-actions .ui-btn {
+        display: block;
+        width: 100%;
+        margin: 0 0 8px;
+    }
+
+    .vault-page .watchlist-actions .ui-btn:last-child {
+        margin-bottom: 0;
+    }
+}
+
+
+/* Module 04 · shared navigation and native grid layouts */
+
+.nav a {
+    flex: 1 1 0;
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 8px;
+    text-align: center;
+}
+
+@media (max-width: 980px) {
+    .nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-inline: 10px;
+    }
+}
+
+.featured-filmmakers {
+    margin-top: 28px;
+}
+
+.filmmakers-grid,
+.favorites-grid,
+.favorites-summary {
+    display: grid;
+    gap: 12px;
+}
+
+.filmmakers-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.favorites-grid,
+.favorites-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.filmmakers-grid > .filmmaker-card,
+.favorites-grid > .favorite-card {
+    /* jQuery Mobile supplies the grid semantics and block sequence. */
+    float: none;
+    width: auto;
+    min-width: 0;
+    padding: 12px;
+    border-top: 3px solid var(--trioxin-border);
+    box-shadow: 0 4px 0 #0c0c0c;
+    overflow-wrap: anywhere;
+}
+
+.filmmaker-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.filmmaker-card h3,
+.favorite-card h2 {
+    margin: 0;
+    color: var(--amber);
+}
+
+.filmmaker-card h3 {
+    font-size: 1.15rem;
+}
+
+.filmmaker-card ul {
+    flex: 1;
+    margin: 9px 0;
+    padding-left: 1.2em;
+    font-size: .92rem;
+}
+
+.vault-metadata {
+    color: var(--amber);
+    font: .85rem/1.45 'Courier New', monospace;
+}
+
+.filmmaker-card .vault-metadata {
+    margin: 0;
+}
+
+@media (max-width: 940px) {
+    .filmmakers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 820px) {
+    .favorites-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .filmmakers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .favorites-grid,
+    .favorites-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 390px) {
+    .filmmakers-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Overlay panels sit beside the existing shell. Their inners scroll independently. */
+
+.vault-page .vault-overlay.ui-panel {
+    position: fixed;
+    width: min(19rem, 100%);
+    text-shadow: none;
+}
+
+.vault-page .vault-overlay.ui-panel-closed {
+    width: 0;
+}
+
+.vault-page .vault-overlay > .ui-panel-inner {
+    max-height: 100vh;
+    max-height: 100dvh;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.vault-overlay h2 {
+    color: var(--amber);
+}
+
+.vault-overlay .brand {
+    font-size: 1.65rem;
+}
+
+.vault-page .vault-overlay .ui-btn,
+.vault-page .favorite-actions .ui-btn {
+    min-height: 44px;
+    white-space: normal;
+    text-shadow: none;
+}
+
+#vault-navigation-panel .ui-btn {
+    text-align: left;
+}
+
+#vault-navigation-panel [aria-current="page"] {
+    border-left: 4px solid var(--amber);
+}
+
+#favorite-editor-panel.ui-panel:not(.ui-panel-closed) {
+    width: min(26rem, 100%);
+}
+
+#favorite-editor-panel .favorite-form {
+    margin-top: 0;
+    padding: 12px;
+}
+
+.favorite-form .ui-slider-track {
+    margin-right: 10px;
+}
+
+
+.favorite-form .ui-slider-track .ui-slider-handle {
+    min-height: 30px;
+}
+
+.vault-page .favorite-form textarea.ui-input-text {
+    min-height: 84px;
+    max-height: 15rem;
+    overflow-y: auto;
+}
+
+/* Favorites shelf and collection shortcuts */
+
+.favorites-summary {
+    margin: 22px 0 18px;
+}
+
+.favorites-toolbar {
+    margin: 0 0 18px;
+}
+
+.vault-page .favorites-toolbar .vcr-submit.ui-btn,
+.vault-page #favorites-empty .vcr-submit.ui-btn {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+    white-space: normal;
+}
+
+.favorite-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.favorite-card h2 {
+    font-size: 1.35rem;
+}
+
+.favorite-card p {
+    margin: 0;
+}
+
+.favorite-cover {
+    width: min(100%, 10rem);
+    aspect-ratio: 2 / 3;
+    place-self: center;
+    display: grid;
+    place-items: center;
+    padding: 6px;
+    border: 1px solid #514638;
+    background: var(--black);
+    box-shadow: 3px 4px 0 #090909;
+}
+
+.favorite-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.favorite-placeholder {
+    align-content: center;
+    gap: .5rem;
+    padding: 8px;
+    text-align: center;
+    line-height: 1.25;
+    background: linear-gradient(155deg, #151515 25%, var(--trioxin-panel) 26% 39%, #25201c 40%);
+}
+
+.favorite-cassette {
+    display: block;
+    width: 65px;
+    height: 36px;
+    border: 2px solid var(--muted);
+    border-radius: 4px;
+    background:
+        radial-gradient(circle at 27% 45%, #28231f 0 4px, var(--cream) 5px 7px, transparent 8px),
+        radial-gradient(circle at 73% 45%, #28231f 0 4px, var(--cream) 5px 7px, transparent 8px),
+        var(--black);
+}
+
+.favorite-stars {
+    color: var(--amber);
+    letter-spacing: .12em;
+}
+
+.favorite-notes {
+    white-space: pre-wrap;
+}
+
+.favorite-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.vault-page .favorite-actions .ui-btn {
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+}
+
+.favorites-storage-note {
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.movie a.collection-favorite {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    font-size: .85rem;
+    line-height: 1.25;
+}
+
+
+.collection-favorite:focus-visible,
+#favorites .ui-btn:focus-visible,
+#vault-navigation-panel .ui-btn:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+}
+
+/* ThemeRoller supplies widget colors. Keep Video Vault's layout and branding. */
+.vault-shell .nav .ui-btn {
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.vault-shell .nav .active {
+    box-shadow: inset 0 -4px 0 var(--black), 0 3px 0 #090909;
+    font-weight: bold;
+}
+
+.vault-shell .text-link.ui-btn {
+    display: inline-block;
+    margin: 0;
+    white-space: normal;
+}
+
+.vault-shell .content.ui-body-c,
+#favorite-editor-panel {
+    --section-accent: var(--trioxin-green);
+}
+
+.vault-shell .content.ui-body-c :is(h1, h2, h3, .eyebrow, .bonus-kicker, .vault-metadata, .film-label),
+#favorite-editor-panel :is(h2, label) {
+    color: var(--section-accent, var(--trioxin-green));
+}
+
+.vault-page a.bonus-panel,
+.vault-page a.bonus-panel:visited {
+    color: var(--trioxin-text);
+}
+
+.vault-page a.bonus-panel:hover {
+    background-color: var(--trioxin-dark);
+}
+
+.vault-page .form-message.success:not(:empty) {
+    background: var(--trioxin-panel);
+    color: var(--trioxin-text);
+    border-left-color: var(--trioxin-green);
+}
+
+.vault-page .watchlist-actions .js-delete-movie,
+.vault-page .favorite-actions .js-remove-favorite {
+    box-shadow: inset 0 -3px 0 var(--red);
+}
+
+.vault-shell .ui-btn:focus-visible,
+.vault-overlay .ui-btn:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 2px;
+}
+
+.vault-page .ui-body-c .ui-btn-active {
+    box-shadow: inset 0 0 0 2px var(--trioxin-dark);
+}
+
+@media (max-width: 720px) {
+    .vault-page main.content.ui-content {
+        padding: 20px 13px;
+    }
+}
+
+/* Keep the icon gutter when the VCR button sets its own padding. */
+.vault-page .vcr-submit.ui-btn-icon-left {
+    padding-left: 2.65em;
+}
+
+/* ThemeRoller link colors for plain links. Widget colors stay in the export. */
+:is(.ui-page-theme-a, .ui-body-a, .ui-bar-a, .ui-page-theme-b, .ui-body-b, .ui-bar-b) {
+    --link-color: #d49a52;
+    --link-visited: #d8b485;
+    --link-highlight: #f0c88a;
+}
+
+:is(.ui-page-theme-c, .ui-body-c, .ui-bar-c) {
+    --link-color: #a4c639;
+    --link-visited: #ccd996;
+    --link-highlight: #d4e68b;
+}
+
+:is(.vault-shell, .vault-overlay) a[href]:not(.ui-btn):not(.bonus-panel):not(.movie > a) {
+    color: var(--link-color, var(--amber));
+}
+
+:is(.vault-shell, .vault-overlay) a[href]:not(.ui-btn):not(.bonus-panel):not(.movie > a):visited {
+    color: var(--link-visited, var(--amber));
+}
+
+:is(.vault-shell, .vault-overlay) a[href]:not(.ui-btn):not(.bonus-panel):not(.movie > a):is(:hover, :active, :focus-visible) {
+    color: var(--link-highlight, var(--amber));
+}
+
+:is(.vault-shell, .vault-overlay) a[href]:not(.ui-btn):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Neutralize the invalid Swatch B active-state shadow in the export. */
+html body .ui-page-theme-b .ui-btn-active,
+html body .ui-body-b .ui-btn-active,
+html body .ui-bar-b .ui-btn-active,
+html head + body .ui-btn.ui-btn-b.ui-btn-active {
+    text-shadow: none;
+}

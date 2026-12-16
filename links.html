@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>The Video Vault | Horror Resources</title>
+
+    <link rel="stylesheet" href="themes/video-vault-theme.min.css">
+    <link rel="stylesheet" href="themes/jquery.mobile.icons.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile.structure-1.4.5.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery and jQuery Mobile libraries -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+
+<body>
+
+    <div data-role="page" id="resources-page" class="vault-page" data-theme="a">
+
+        <aside id="vault-navigation-panel" class="vault-overlay" data-role="panel"
+               data-position="left" data-display="overlay" data-theme="b"
+               data-dismissible="true" data-swipe-close="true" data-position-fixed="true"
+               aria-labelledby="vault-navigation-heading">
+            <div class="brand">The Video Vault</div>
+            <h2 id="vault-navigation-heading">Vault Navigation</h2>
+            <nav aria-label="Vault navigation">
+                <a href="index.html" data-ajax="false" data-role="button" data-icon="home">Home</a>
+                <a href="collection.html" data-ajax="false" data-role="button" data-icon="grid">My Collection</a>
+                <a href="details.html" data-ajax="false" data-role="button" data-icon="video">Movie Spotlight</a>
+                <a href="links.html" data-ajax="false" aria-current="page" data-role="button" data-icon="bullets">Resources</a>
+                <a href="mobile.html" data-ajax="false" data-role="button" data-icon="comment">Suggest a Movie</a>
+                <a href="bonus.html" data-ajax="false" data-role="button" data-icon="star">Bonus Features</a>
+                <a href="watchlist.html" data-ajax="false" data-role="button" data-icon="clock">My Watchlist</a>
+                <a href="favorites.html" data-ajax="false" data-role="button" data-icon="heart">My Favorites</a>
+            </nav>
+            <a href="#" data-role="button" data-icon="delete" data-rel="close">Close Menu</a>
+            <p class="vault-metadata">BE KIND · REWIND</p>
+        </aside>
+
+        <div class="shell vault-shell">
+
+            <header class="top ui-bar-a">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-body-a">
+
+                <div class="eyebrow">■ Horror directory / Resource tape 004</div>
+
+                <h1>Horror Resources</h1>
+
+                <p class="lead">
+                    Every horror fan needs a good collection of resources.
+                    Here are a few places to explore movie information,
+                    cast details, and more about some of my favorite films.
+                </p>
+
+                <div class="feature-toolbar">
+                    <a href="#vault-navigation-panel" class="feature-back" data-role="button"
+                       data-icon="bars" data-theme="b" data-inline="true" aria-controls="vault-navigation-panel">Vault Menu</a>
+                </div>
+
+                <h2>Movie Links</h2>
+
+                <!-- jQuery Mobile ListView -->
+                <ul data-role="listview" data-theme="a" data-divider-theme="c"
+                    data-inset="true"
+                    class="resource-list">
+
+                    <li>
+                        <a href="https://www.imdb.com/title/tt0089907/"
+                           target="_blank"
+                           rel="noopener"
+                           data-ajax="false">
+                            The Return of the Living Dead
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.imdb.com/title/tt0089885/"
+                           target="_blank"
+                           rel="noopener"
+                           data-ajax="false">
+                            Re-Animator
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.imdb.com/title/tt0091080/"
+                           target="_blank"
+                           rel="noopener"
+                           data-ajax="false">
+                            Friday the 13th Part VI: Jason Lives
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="collection.html" data-ajax="false">
+                            Return to My Collection
+                        </a>
+                    </li>
+
+                </ul>
+
+                <!-- Ordered and unordered lists share a row on wider screens. -->
+                <div class="resource-columns">
+
+                    <section aria-labelledby="timeline-heading">
+                        <h2 id="timeline-heading">The Vault Timeline</h2>
+                        <p class="list-note">
+                            The six films on the shelf, in release order.
+                        </p>
+
+                        <!--
+                            Native numbering is hidden by the listview widget,
+                            so style.css restores visible numbers with a counter.
+                        -->
+                        <ol data-role="listview" data-theme="a" data-divider-theme="c"
+                            data-inset="true"
+                            class="resource-list timeline-list"
+                            aria-labelledby="timeline-heading">
+                            <li>Halloween (1978)</li>
+                            <li>Creepshow (1982)</li>
+                            <li>The Thing (1982)</li>
+                            <li>Re-Animator (1985)</li>
+                            <li>The Return of the Living Dead (1985)</li>
+                            <li>Friday the 13th Part VI: Jason Lives (1986)</li>
+                        </ol>
+                    </section>
+
+                    <section aria-labelledby="subgenre-heading">
+                        <h2 id="subgenre-heading">Horror Subgenres</h2>
+                        <p class="list-note">
+                            A few of the lanes these movies wander into.
+                        </p>
+
+                        <ul data-role="listview" data-theme="a" data-divider-theme="c"
+                            data-inset="true"
+                            class="resource-list subgenre-list"
+                            aria-labelledby="subgenre-heading">
+                            <li>Slasher</li>
+                            <li>Zombie Horror</li>
+                            <li>Body Horror</li>
+                            <li>Supernatural Horror</li>
+                            <li>Creature Feature</li>
+                            <li>Horror Comedy</li>
+                            <li>Anthology Horror</li>
+                        </ul>
+                    </section>
+
+                </div>
+
+                <section class="catalog-section" aria-labelledby="catalog-heading">
+                    <h2 id="catalog-heading">Search the Vault</h2>
+                    <p class="list-note">
+                        Filter the catalog by title, release year, or subgenre.
+                    </p>
+
+                    <!--
+                        data-filtertext repeats the title, year, and subgenre so
+                        the built-in filter matches whichever of the three is typed.
+                    -->
+                    <ul id="vault-catalog"
+                        data-role="listview" data-theme="a" data-divider-theme="c"
+                        data-filter="true"
+                        data-filter-placeholder="Search the Vault..."
+                        data-inset="true"
+                        class="resource-list catalog-list"
+                        aria-labelledby="catalog-heading">
+                        <li data-filtertext="Creepshow 1982 Anthology Horror">
+                            <span class="entry-title">Creepshow</span>
+                            <span class="entry-meta">1982 · Anthology Horror</span>
+                        </li>
+                        <li data-filtertext="Friday the 13th Part VI: Jason Lives 1986 Slasher">
+                            <span class="entry-title">Friday the 13th Part VI: Jason Lives</span>
+                            <span class="entry-meta">1986 · Slasher</span>
+                        </li>
+                        <li data-filtertext="Halloween 1978 Slasher">
+                            <span class="entry-title">Halloween</span>
+                            <span class="entry-meta">1978 · Slasher</span>
+                        </li>
+                        <li data-filtertext="Re-Animator 1985 Body Horror">
+                            <span class="entry-title">Re-Animator</span>
+                            <span class="entry-meta">1985 · Body Horror</span>
+                        </li>
+                        <li data-filtertext="The Return of the Living Dead 1985 Zombie Horror Horror Comedy">
+                            <span class="entry-title">The Return of the Living Dead</span>
+                            <span class="entry-meta">1985 · Zombie Horror · Horror Comedy</span>
+                        </li>
+                        <li data-filtertext="The Thing 1982 Creature Feature">
+                            <span class="entry-title">The Thing</span>
+                            <span class="entry-meta">1982 · Creature Feature</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <aside class="note">
+                    <strong>Keep Exploring:</strong>
+                    These resources provide additional information
+                    about the movies featured in The Video Vault.
+                </aside>
+
+            </main>
+
+            <footer class="footer ui-bar-a">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        /* The generated search field sits in its own form. Stop Enter from leaving the page. */
+        $(document).on("submit", ".ui-filterable", function (event) {
+            event.preventDefault();
+        });
+    </script>
+
+</body>
+</html>

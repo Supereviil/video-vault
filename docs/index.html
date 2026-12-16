@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Operator’s Manual for The Video Vault, a VHS-inspired mobile web application.">
+    <title>The Video Vault: Operator's Manual</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="shell">
+        <header class="masthead">
+            <div class="brand">The Video Vault</div>
+            <h1>Operator's Manual</h1>
+            <p class="subtitle">Personal Horror Archive · Technical Documentation</p>
+            <p class="credit">Oliver Higginbotham · Rasmussen Mobile Application Development · 2026</p>
+        </header>
+        <nav class="toc" aria-label="Manual sections">
+            <a href="#overview">Overview</a><a href="#sitemap">Sitemap</a><a href="#guide">User guide</a>
+            <a href="#theme">Theme guide</a><a href="#technical">Technical overview</a>
+            <a href="#testing">Development &amp; testing</a><a href="#launch">Launch</a>
+        </nav>
+        <main id="main" tabindex="-1">
+            <section id="overview">
+                <h2>Application Overview</h2>
+                <p>The Video Vault is a responsive personal archive for fans of late-1970s and 1980s horror and VHS collecting. Oliver Higginbotham built it as a Rasmussen Mobile Application Development course project. Walnut woodgrain, a black tape-deck shell and amber controls evoke a neighborhood video store.</p>
+                <p>The curated shelf contains six fixed films with individual Spotlight views. The personal Watchlist tracks titles and viewing status. My Favorites is a separate personal shelf for ratings and notes. Both personal collections start empty in a fresh browser profile. The app also offers a searchable resource catalog, a demonstration suggestion form and Bonus Features.</p>
+                <h3>Original collection</h3>
+                <ul class="film-list"><li>The Return of the Living Dead (1985)</li><li>Re-Animator (1985)</li><li>Friday the 13th Part VI: Jason Lives (1986)</li><li>Creepshow (1982)</li><li>Halloween (1978)</li><li>The Thing (1982)</li></ul>
+            </section>
+            <section id="sitemap">
+                <h2>Application Sitemap</h2>
+                <div class="sitemap" aria-label="Global navigation and its destinations">
+                    <p class="map-root">Global navigation → eight application areas</p>
+                    <ul class="map-pages">
+                        <li><a href="#guide-home">Home</a><code>index.html</code></li>
+                        <li><a href="#guide-collection">My Collection</a><code>collection.html</code></li>
+                        <li><a href="#guide-spotlight">Movie Spotlight</a><code>details.html</code><ul><li>The Return of the Living Dead (1985)</li><li>Re-Animator (1985)</li><li>Friday the 13th Part VI: Jason Lives (1986)</li><li>Creepshow (1982)</li><li>Halloween (1978)</li><li>The Thing (1982)</li></ul></li>
+                        <li><a href="#guide-resources">Resources</a><code>links.html</code><ul><li>Vault Navigation panel</li></ul></li>
+                        <li><a href="#guide-suggest">Suggest a Movie</a><code>mobile.html</code></li>
+                        <li><a href="#guide-bonus">Bonus Features</a><code>bonus.html</code><ul><li>Behind the Screams</li><li>The VHS Era</li><li>Masters of Horror</li></ul></li>
+                        <li><a href="#guide-watchlist">My Watchlist</a><code>watchlist.html</code><ul><li>Add / Edit Watchlist Entry screen</li></ul></li>
+                        <li><a href="#guide-favorites">My Favorites</a><code>favorites.html</code><ul><li>Favorites editor panel</li></ul></li>
+                    </ul>
+                </div>
+                <p>Nested entries are views and panels of their parent document. Movie Spotlight uses one document with six film views. The Vault Navigation panel provides the same eight destinations from Resources.</p>
+            </section>
+            <section id="guide">
+                <h2>Page-by-Page User Guide</h2>
+                <p><strong>Global navigation.</strong> Select Home, My Collection, Movie Spotlight, Resources, Suggest a Movie, Bonus Features, My Watchlist or My Favorites to open that area. The highlighted item identifies the current area. Use the sitemap above to jump to its guide.</p>
+
+                <article class="guide" id="guide-home" aria-labelledby="title-home">
+                    <header><h3 id="title-home">Home</h3><code>index.html</code></header>
+                    <p>Introduces the archive and highlights three films from the curated shelf.</p>
+                    <div class="table-scroll" role="region" aria-label="Home controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Browse all six favorites → / View collection</th><td>Select either link.</td><td>Opens My Collection and displays all six curated titles.</td></tr>
+                                <tr><th scope="row">Featured artwork or title</th><td>Select The Return of the Living Dead, Re-Animator, or Friday the 13th Part VI.</td><td>Opens the corresponding Movie Spotlight.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="guide" id="guide-collection" aria-labelledby="title-collection">
+                    <header><h3 id="title-collection">My Collection</h3><code>collection.html</code></header>
+                    <p>Displays the original six films and their existing cover artwork.</p>
+                    <div class="table-scroll" role="region" aria-label="My Collection controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Movie artwork or title</th><td>Select any of the six titles listed in the overview.</td><td>Opens that film’s Spotlight with its own artwork, metadata and notes.</td></tr>
+                                <tr><th scope="row">Add to Favorites</th><td>Select the button on a movie card.</td><td>Opens My Favorites and prefills the editor with its title, release year and subgenre. Choose a rating and select Save Favorite to store it.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="guide" id="guide-spotlight" aria-labelledby="title-spotlight">
+                    <header><h3 id="title-spotlight">Movie Spotlight</h3><code>details.html</code></header>
+                    <p>Displays the selected movie’s artwork, title, release year, director, genre, format, synopsis and notes.</p>
+                    <div class="table-scroll" role="region" aria-label="Movie Spotlight controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Movie-specific Spotlight link</th><td>Open a cover or title from Home or My Collection.</td><td>The movie identifier in the URL selects an entry from the shared catalog.</td></tr>
+                                <tr><th scope="row">Movie Spotlight in global navigation</th><td>Open the page without a movie identifier.</td><td>Shows Jason Lives with the original personal commentary. An unknown or empty identifier also shows Jason Lives. The other five films use neutral film notes.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="guide" id="guide-resources" aria-labelledby="title-resources">
+                    <header><h3 id="title-resources">Resources</h3><code>links.html</code></header>
+                    <p>Collects external references, a release timeline, a subgenre list and a searchable catalog.</p>
+                    <div class="table-scroll" role="region" aria-label="Resources controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Movie Links</th><td>Select The Return of the Living Dead, Re-Animator, or Friday the 13th Part VI: Jason Lives.</td><td>Opens the selected IMDb title in a new tab.</td></tr>
+                                <tr><th scope="row">Return to My Collection</th><td>Select the link below the IMDb entries.</td><td>Opens the curated collection.</td></tr>
+                                <tr><th scope="row">Search the Vault…</th><td>Type a title, release year or subgenre. Clear the field to reset.</td><td>Filters the searchable catalog as you type. The timeline and subgenre reference stay visible.</td></tr>
+                                <tr><th scope="row">Vault Menu</th><td>Select the button.</td><td>Opens the Amber Tracking Vault Navigation panel with all eight destinations.</td></tr>
+                                <tr><th scope="row">Close Menu / outside click / swipe</th><td>Select Close Menu, click outside the panel, or swipe it closed on touch.</td><td>Dismisses the panel. Selecting a destination opens that application area.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="guide" id="guide-suggest" aria-labelledby="title-suggest">
+                    <header><h3 id="title-suggest">Suggest a Movie</h3><code>mobile.html</code></header>
+                    <p>A demonstration form that provides feedback within the page.</p>
+                    <div class="table-scroll" role="region" aria-label="Suggest a Movie controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Movie Title</th><td>Enter the title. This field is required and accepts up to 120 characters.</td><td>Blank or whitespace-only titles produce a validation message.</td></tr>
+                                <tr><th scope="row">Release Year</th><td>Enter a four-digit year from 1888 through the current year. This field is required.</td><td>Missing, malformed and out-of-range years produce a validation message.</td></tr>
+                                <tr><th scope="row">Horror Subgenre</th><td>Choose a subgenre. This field is required.</td><td>The Select a subgenre placeholder is an empty choice and fails validation.</td></tr>
+                                <tr><th scope="row">Why It Belongs in the Vault</th><td>Enter a reason if wanted.</td><td>The optional text field lets you describe the recommendation.</td></tr>
+                                <tr><th scope="row">Submit Suggestion</th><td>Select the button after completing the required fields.</td><td>Shows inline errors when needed. A valid submission shows a confirmation and resets the form. The demo does not store or transmit the suggestion.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="guide" id="guide-bonus" aria-labelledby="title-bonus">
+                    <header><h3 id="title-bonus">Bonus Features</h3><code>bonus.html</code></header>
+                    <p>A 245-Trioxin area for practical effects, VHS history and filmmaker profiles.</p>
+                    <div class="table-scroll" role="region" aria-label="Bonus Features controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Behind the Screams</th><td>Select the section card.</td><td>Opens the practical-effects view with examples from The Thing, Creepshow and Re-Animator.</td></tr>
+                                <tr><th scope="row">The VHS Era</th><td>Select the section card.</td><td>Opens the home-video view covering rental stores, cover art and film discovery.</td></tr>
+                                <tr><th scope="row">Masters of Horror / Explore Masters of Horror</th><td>Select the section card or the link beneath Featured Filmmakers.</td><td>Opens the five director profiles.</td></tr>
+                                <tr><th scope="row">Featured Filmmakers</th><td>Browse the responsive grid.</td><td>Shows the five directors and their titles in the curated collection.</td></tr>
+                                <tr><th scope="row">Back</th><td>Select Back on any of the three section views.</td><td>Returns to the Bonus Features landing screen when launched from it. The link also provides the landing screen as a fallback.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="guide" id="guide-watchlist" aria-labelledby="title-watchlist">
+                    <header><h3 id="title-watchlist">My Watchlist</h3><code>watchlist.html</code></header>
+                    <p>A browser-local list of movies to watch or track as watched.</p>
+                    <div class="table-scroll" role="region" aria-label="My Watchlist controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Add to Watchlist</th><td>Open the add screen, including from the empty state.</td><td>Starts a new Watchlist entry inside watchlist.html.</td></tr>
+                                <tr><th scope="row">Movie Title / Release Year / Horror Subgenre</th><td>Enter a title of up to 120 characters, a four-digit year from 1888 through the current year, and a subgenre.</td><td>All three are required. The form rejects an existing title and year combination, ignoring title case.</td></tr>
+                                <tr><th scope="row">Watch Priority / Personal Notes</th><td>Choose Low, Normal or High. Add up to 1,000 characters of notes if wanted.</td><td>Normal is the default priority. Notes are optional.</td></tr>
+                                <tr><th scope="row">I have already watched this movie</th><td>Check the box in the form when applicable.</td><td>Saves the entry as watched.</td></tr>
+                                <tr><th scope="row">Add to Watchlist / Save Changes</th><td>Submit the add form or an existing entry’s edit form.</td><td>Shows validation feedback when needed. A valid submission saves the entry locally and returns to the list.</td></tr>
+                                <tr><th scope="row">Search your watchlist…</th><td>Type a title, year, genre, priority, watched status or notes. Clear the field to reset.</td><td>Filters the entries using their displayed details and notes.</td></tr>
+                                <tr><th scope="row">Edit</th><td>Select Edit on an entry.</td><td>Opens the same form with its saved values filled in.</td></tr>
+                                <tr><th scope="row">Mark Watched / Mark Unwatched</th><td>Select the available action on an entry.</td><td>Toggles watched status, saves it and updates the counters.</td></tr>
+                                <tr><th scope="row">Delete</th><td>Select Delete and confirm.</td><td>Removes the entry and updates the counters. Dismissing confirmation keeps the entry.</td></tr>
+                                <tr><th scope="row">Back</th><td>Select Back in the form or on the list.</td><td>The form has the Watchlist as its fallback. The list has Home as its fallback.</td></tr>
+                                <tr><th scope="row">Total Movies / Watched / Unwatched</th><td>Read the counters above the list.</td><td>Shows totals for saved entries. Saved data remains after a reload in the same browser and site.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="guide" id="guide-favorites" aria-labelledby="title-favorites">
+                    <header><h3 id="title-favorites">My Favorites</h3><code>favorites.html</code></header>
+                    <p>A separate browser-local shelf for favorites, ratings and notes.</p>
+                    <div class="table-scroll" role="region" aria-label="My Favorites controls" tabindex="0">
+                        <table>
+                            <thead><tr><th scope="col">Control</th><th scope="col">User action</th><th scope="col">Result</th></tr></thead>
+                            <tbody>
+                                <tr><th scope="row">Add a Favorite</th><td>Select the upper button or the empty-state button.</td><td>Opens the Favorites editor as a slide-out panel. Collection prefill opens the same editor with film details filled in.</td></tr>
+                                <tr><th scope="row">Movie Title / Release Year / Horror Subgenre</th><td>Enter a title of up to 120 characters, a four-digit year from 1888 through the current year, and a subgenre.</td><td>All three are required. The form rejects an existing title and year combination, ignoring title case.</td></tr>
+                                <tr><th scope="row">Personal Rating</th><td>Drag the slider or use the arrow keys on its handle.</td><td>Sets a whole-star rating from 1 to 5. New entries start at 5.</td></tr>
+                                <tr><th scope="row">Personal Notes</th><td>Enter up to 1,000 characters if wanted.</td><td>Stores optional notes with the favorite.</td></tr>
+                                <tr><th scope="row">Save Favorite / Save Changes</th><td>Submit the add or edit form.</td><td>Shows errors in the editor when needed. A valid save closes the panel and updates the shelf and statistics.</td></tr>
+                                <tr><th scope="row">Edit</th><td>Select Edit on a favorite card.</td><td>Opens the panel with the saved values.</td></tr>
+                                <tr><th scope="row">Cancel</th><td>Select Cancel in the panel.</td><td>Closes the editor and discards unsaved form changes. Outside clicks and swipes leave the draft open.</td></tr>
+                                <tr><th scope="row">Remove</th><td>Select Remove and confirm.</td><td>Deletes that favorite. Dismissing confirmation keeps it.</td></tr>
+                                <tr><th scope="row">Back</th><td>Select Back on the Favorites page.</td><td>Uses same-site browser history when available and falls back to Home.</td></tr>
+                                <tr><th scope="row">Total Favorites / Average Rating / Five-Star Favorites</th><td>Read the counters above the shelf.</td><td>Summarizes saved favorites. The average displays a dash for an empty shelf. Records remain after a reload in the same browser and site.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+            <section id="theme">
+                <h2>Theme Guide</h2>
+                <p>The three custom swatches were created with jQuery Mobile ThemeRoller and integrated in Module 05. The application also includes a standalone demonstration in <code>index_theme.html</code>.</p>
+                <div class="swatches">
+                    <article class="swatch swatch-a"><h3>A · VHS Black</h3><p>Main interface, movie cards, standard lists and forms.</p><ul><li><span class="chip" style="--chip:#111211" aria-hidden="true"></span><span>Background</span><code>#111211</code></li><li><span class="chip" style="--chip:#202120" aria-hidden="true"></span><span>Panels</span><code>#202120</code></li><li><span class="chip" style="--chip:#E8DCC4" aria-hidden="true"></span><span>Text</span><code>#E8DCC4</code></li><li><span class="chip" style="--chip:#D49A52" aria-hidden="true"></span><span>Accent</span><code>#D49A52</code></li><li><span class="chip" style="--chip:#414341" aria-hidden="true"></span><span>Border</span><code>#414341</code></li></ul></article>
+                    <article class="swatch swatch-b"><h3>B · Amber Tracking</h3><p>Global navigation, primary actions and the Vault Navigation panel.</p><ul><li><span class="chip" style="--chip:#493020" aria-hidden="true"></span><span>Background</span><code>#493020</code></li><li><span class="chip" style="--chip:#33291E" aria-hidden="true"></span><span>Panels</span><code>#33291E</code></li><li><span class="chip" style="--chip:#D49A52" aria-hidden="true"></span><span>Accent</span><code>#D49A52</code></li><li><span class="chip" style="--chip:#B17B3D" aria-hidden="true"></span><span>Border</span><code>#B17B3D</code></li></ul></article>
+                    <article class="swatch swatch-c"><h3>C · 245-Trioxin</h3><p>Bonus Features, Favorites editor, watched status, success feedback and selected decorative accents.</p><ul><li><span class="chip" style="--chip:#20291B" aria-hidden="true"></span><span>Background</span><code>#20291B</code></li><li><span class="chip" style="--chip:#303B25" aria-hidden="true"></span><span>Panels</span><code>#303B25</code></li><li><span class="chip" style="--chip:#E0E8CC" aria-hidden="true"></span><span>Text</span><code>#E0E8CC</code></li><li><span class="chip" style="--chip:#A4C639" aria-hidden="true"></span><span>Accent</span><code>#A4C639</code></li><li><span class="chip" style="--chip:#627C35" aria-hidden="true"></span><span>Border</span><code>#627C35</code></li></ul></article>
+                </div>
+            </section>
+            <section id="technical">
+                <h2>Technical Overview</h2>
+                <p>The application serves static HTML, CSS, JavaScript and asset files. It uses HTML5, CSS3, JavaScript, jQuery 1.11.1, jQuery Mobile 1.4.5, ThemeRoller and Web Storage. Enhanced screens load the pinned framework and structural stylesheet from the jQuery CDN. The exported theme and icons are local. This manual uses standalone HTML and CSS.</p>
+                <p><code>movie-catalog.js</code> defines the six curated titles and their identifiers. <code>details.js</code> reads the <code>movie</code> parameter, chooses a catalog entry and renders its Spotlight. The Jason Lives view is also written in the HTML as the default. Favorites uses the shared catalog for collection prefill and matching artwork.</p>
+                <p>jQuery Mobile page containers keep all three Bonus Features views inside <code>bonus.html</code> and the Watchlist editor screen inside <code>watchlist.html</code>. Resources and Favorites use slide-out panels. Listviews and filterable fields support Resources and Watchlist search. CSS reflows the movie cards and jQuery Mobile grids. Form handlers validate fields before showing feedback or updating storage.</p>
+                <dl class="storage">
+                    <dt><code>videoVault.watchlist.v1</code></dt><dd>Stores personal Watchlist entries, including priority, notes and watched status.</dd>
+                    <dt><code>videoVault.favorites.v1</code></dt><dd>Stores personal favorites, including star ratings and notes.</dd>
+                </dl>
+                <p>Watchlist and Favorites records live in the current browser profile for the current site. They can survive a reload, but they do not sync across browsers, profiles or devices. Clearing site data can remove them. The app has no user accounts or server-side database. The Suggest a Movie demonstration does not retain submissions.</p>
+                <h3>Repository layout</h3>
+                <pre tabindex="0" aria-label="Repository directory tree"><code>video-vault/
+├── README.md
+├── index.html              Home
+├── collection.html         Curated film collection
+├── details.html            Reusable Movie Spotlight
+├── links.html              Resources and Vault Navigation
+├── mobile.html             Suggest a Movie demo
+├── bonus.html              Bonus Features and internal views
+├── watchlist.html          Watchlist and add/edit form
+├── favorites.html          Favorites shelf and editor panel
+├── index_theme.html        Standalone ThemeRoller demo
+├── style.css               Application layout and theme overrides
+├── movie-catalog.js        Shared film metadata
+├── details.js              Spotlight rendering
+├── watchlist.js            Watchlist controls and persistence
+├── favorites.js            Favorites controls and persistence
+├── images/                 Original cover artwork
+├── themes/                 Exported styles, icons and theme assets
+└── docs/
+    ├── index.html          Operator’s Manual
+    ├── style.css           Standalone documentation styles
+    └── images/             Screenshots used in the manual</code></pre>
+            </section>
+            <section id="testing">
+                <h2>Development and Testing</h2>
+                <ol class="timeline">
+                    <li><strong>Module 01</strong> established the VHS-inspired visual identity and core archive pages.</li>
+                    <li><strong>Module 02</strong> developed the responsive collection and Spotlight presentation.</li>
+                    <li><strong>Module 03</strong> added jQuery Mobile resources, the suggestion form, Bonus Features and the Watchlist.</li>
+                    <li><strong>Module 04</strong> added the filmmaker grid, Vault Navigation panel and personal Favorites.</li>
+                    <li><strong>Module 05</strong> integrated the three custom ThemeRoller swatches.</li>
+                    <li><strong>Module 06</strong> polished the UI, connected each curated film to its Spotlight and documented the approved application.</li>
+                </ol>
+                <p><strong>Previous application testing.</strong> Edge tests over local HTTP checked all eight areas at 1920, 1440, 1024, 768, 390 and 320 CSS pixels. The owner separately confirmed all six Spotlight views and the external IMDb links. The viewport tests used browser emulation.</p>
+                <p><strong>Documentation checks.</strong> Local HTTP checks covered section navigation, the sitemap, all eight user guides, relative asset loading and responsive layouts. Publication remains a separate step.</p>
+                <h3>Application Screenshots</h3>
+                <p>Desktop screenshots of the approved Week 6 build. Select an image to open it at full size. Personal collection screenshots use an isolated browser profile.</p>
+                <div class="gallery">
+                    <figure><a href="images/01-home.png"><img src="images/01-home.png" alt="Video Vault homepage with its VHS cassette graphic and featured movie covers" loading="lazy"></a><figcaption>Home</figcaption></figure>
+                    <figure><a href="images/02-my-collection.png"><img src="images/02-my-collection.png" alt="The curated grid of six horror movie covers with Add to Favorites buttons" loading="lazy"></a><figcaption>My Collection</figcaption></figure>
+                    <figure><a href="images/03-movie-spotlight-jason-lives.png"><img src="images/03-movie-spotlight-jason-lives.png" alt="The Jason Lives cover, film information and personal commentary" loading="lazy"></a><figcaption>Movie Spotlight</figcaption></figure>
+                    <figure><a href="images/06-bonus-features.png"><img src="images/06-bonus-features.png" alt="The green Bonus Features landing screen with three section links and filmmaker cards" loading="lazy"></a><figcaption>Bonus Features</figcaption></figure>
+                    <figure><a href="images/07-my-watchlist.png"><img src="images/07-my-watchlist.png" alt="The Watchlist screen with its statistics, Add to Watchlist button and empty-state message" loading="lazy"></a><figcaption>My Watchlist</figcaption></figure>
+                    <figure><a href="images/14-favorites-editor.png"><img src="images/14-favorites-editor.png" alt="The green slide-out Favorites editor with The Thing prefilled" loading="lazy"></a><figcaption>Favorites editor</figcaption></figure>
+                    <figure><a href="images/15-themeroller-demo.png"><img src="images/15-themeroller-demo.png" alt="Standalone preview of the VHS Black, Amber Tracking and 245-Trioxin swatches" loading="lazy"></a><figcaption>ThemeRoller demo</figcaption></figure>
+                </div>
+            </section>
+            <section class="launch" id="launch">
+                <h2>Launch the Application</h2>
+                <p>Planned production destination for the course submission.</p>
+                <a class="button" href="http://sotd.us/oliverhigginbotham/mad/week6/index.html">Launch The Video Vault</a>
+                <a class="repo" href="https://github.com/Supereviil/video-vault">View the GitHub repository</a>
+            </section>
+        </main>
+        <footer>BE KIND · REWIND · READ THE MANUAL</footer>
+    </div>
+</body>
+</html>

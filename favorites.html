@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Video Vault | My Favorites</title>
+    <link rel="stylesheet" href="themes/video-vault-theme.min.css">
+    <link rel="stylesheet" href="themes/jquery.mobile.icons.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile.structure-1.4.5.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    <script src="movie-catalog.js"></script>
+    <script src="favorites.js"></script>
+</head>
+<body>
+    <div data-role="page" id="favorites" class="vault-page" data-theme="a"
+         data-title="The Video Vault | My Favorites">
+
+        <aside id="favorite-editor-panel" class="vault-overlay" data-role="panel"
+               data-position="right" data-display="overlay" data-theme="c"
+               data-dismissible="false" data-swipe-close="false" data-position-fixed="true"
+               aria-labelledby="favorite-editor-heading">
+            <h2 id="favorite-editor-heading">Add a Favorite</h2>
+
+            <form id="favorite-form" class="suggestion-form favorite-form ui-body-c" data-ajax="false" novalidate>
+                <p id="favorite-form-feedback" class="form-message error" role="alert"></p>
+
+                <div class="field">
+                    <label for="favorite-title">Movie Title</label>
+                    <input type="text" id="favorite-title" name="title" maxlength="120" required>
+                </div>
+
+                <div class="field">
+                    <label for="favorite-year">Release Year</label>
+                    <input type="number" id="favorite-year" name="year" min="1888" step="1" required>
+                </div>
+
+                <div class="field">
+                    <label for="favorite-genre">Horror Subgenre</label>
+                    <select id="favorite-genre" name="genre" required>
+                        <option value="" selected>Select a subgenre</option>
+                        <option value="Slasher">Slasher</option>
+                        <option value="Zombie Horror">Zombie Horror</option>
+                        <option value="Body Horror">Body Horror</option>
+                        <option value="Supernatural Horror">Supernatural Horror</option>
+                        <option value="Creature Feature">Creature Feature</option>
+                        <option value="Horror Comedy">Horror Comedy</option>
+                        <option value="Anthology Horror">Anthology Horror</option>
+                        <option value="Vampire Horror">Vampire Horror</option>
+                        <option value="Psychological Horror">Psychological Horror</option>
+                        <option value="Science Fiction Horror">Science Fiction Horror</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="favorite-rating">Personal Rating</label>
+                    <input type="range" id="favorite-rating" name="rating" min="1" max="5"
+                           step="1" value="5" data-highlight="true" required>
+                </div>
+
+                <div class="field">
+                    <label for="favorite-notes">Personal Notes <span class="optional">Optional</span></label>
+                    <textarea id="favorite-notes" name="notes" maxlength="1000"
+                              placeholder="What makes this movie one of your favorites?"></textarea>
+                </div>
+
+                <button id="favorite-submit" class="vcr-submit" data-theme="b" type="submit">Save Favorite</button>
+                <a href="#" data-role="button" data-icon="delete" data-rel="close">Cancel</a>
+            </form>
+        </aside>
+
+        <div class="shell vault-shell">
+            <header class="top ui-bar-a" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" aria-current="page" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-content ui-body-a">
+                <div class="feature-toolbar">
+                    <a href="index.html" id="favorites-back" class="feature-back" data-ajax="false"
+                       data-role="button" data-icon="back" data-inline="true">Back</a>
+                </div>
+
+                <div class="eyebrow">■ Personal favorites / Tape 008</div>
+                <h1>My Favorites</h1>
+                <p class="lead">
+                    Some movies earn a permanent place on the shelf. Build your own collection of horror favorites and keep track of the films that mean the most to you.
+                </p>
+
+                <p id="favorites-status" class="form-message success ui-body-c" role="status"></p>
+                <p id="favorites-error" class="form-message error" role="alert"></p>
+
+                <div class="favorites-summary" aria-label="Favorites statistics">
+                    <div class="watchlist-stat ui-body-a">
+                        <span class="watchlist-stat-label">Total Favorites</span>
+                        <span id="favorites-total" class="watchlist-stat-value">0</span>
+                    </div>
+                    <div class="watchlist-stat ui-body-a">
+                        <span class="watchlist-stat-label">Average Rating</span>
+                        <span id="favorites-average" class="watchlist-stat-value">—</span>
+                    </div>
+                    <div class="watchlist-stat ui-body-a">
+                        <span class="watchlist-stat-label">Five-Star Favorites</span>
+                        <span id="favorites-five-star" class="watchlist-stat-value">0</span>
+                    </div>
+                </div>
+
+                <p class="favorites-toolbar">
+                    <button type="button" class="vcr-submit js-add-favorite" data-theme="b" data-icon="plus"
+                            aria-controls="favorite-editor-panel">Add a Favorite</button>
+                </p>
+
+                <section id="favorites-empty" class="watchlist-empty" aria-label="Empty favorites shelf" hidden>
+                    <p>Your favorites shelf is empty. Add a movie that deserves a permanent place in your collection.</p>
+                    <button type="button" class="vcr-submit js-add-favorite" data-theme="b" data-icon="plus"
+                            aria-controls="favorite-editor-panel">Add a Favorite</button>
+                </section>
+
+                <section id="favorites-grid" class="ui-grid-b favorites-grid" aria-label="Saved favorite movies"></section>
+
+                <p class="favorites-storage-note">
+                    Your favorites are saved locally in this browser. They are not shared across devices and may be removed if you clear your browser's website data.
+                </p>
+            </main>
+
+            <footer class="footer ui-bar-a" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>

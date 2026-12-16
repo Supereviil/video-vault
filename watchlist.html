@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>The Video Vault | My Watchlist</title>
+
+    <link rel="stylesheet" href="themes/video-vault-theme.min.css">
+    <link rel="stylesheet" href="themes/jquery.mobile.icons.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile.structure-1.4.5.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!--
+        mobileinit has to run before jQuery Mobile binds its own click handler.
+        The Back control uses data-rel="back" when the previous page is inside
+        this document. Otherwise the link's href opens the fallback page.
+    -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script>
+        $(document).on("mobileinit", function () {
+            $(document).on("click", "a.watchlist-back", function (event) {
+                var history = $.mobile.navigate && $.mobile.navigate.history;
+                var previous = null;
+                var url = "";
+                var hash = "";
+                var sameDocument = false;
+                var fallback = $(this).attr("href") || "index.html";
+                var isWatchlistDocument = false;
+
+                if (event.which > 1 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                    return;
+                }
+
+                if (history && history.activeIndex > 0 && history.stack) {
+                    previous = history.stack[history.activeIndex - 1];
+                }
+
+                if (previous) {
+                    url = String(previous.url || "");
+                    hash = String(previous.hash || "");
+                    sameDocument = url.indexOf("watchlist.html") !== -1 ||
+                        hash.indexOf("watchlist") !== -1 ||
+                        hash.indexOf("add-to-watchlist") !== -1;
+                }
+
+                if (sameDocument) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                isWatchlistDocument = fallback.indexOf("watchlist.html") !== -1 ||
+                    fallback.charAt(0) === "#";
+
+                if (isWatchlistDocument) {
+                    $.mobile.changePage(fallback, {
+                        reverse: true,
+                        changeHash: true
+                    });
+                    return;
+                }
+
+                window.location.href = fallback;
+            });
+        });
+    </script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    <script src="watchlist.js"></script>
+</head>
+
+<body>
+
+    <!-- My Watchlist -->
+    <div data-role="page"
+         id="watchlist"
+         class="vault-page"
+         data-theme="a"
+         data-title="The Video Vault | My Watchlist">
+
+        <div class="shell vault-shell">
+
+            <header class="top ui-bar-a" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-content ui-body-a" role="main">
+
+                <div class="feature-toolbar">
+                    <a href="index.html"
+                       class="watchlist-back feature-back"
+                       data-rel="back"
+                       data-icon="back"
+                       data-role="button"
+                       data-inline="true">Back</a>
+                </div>
+
+                <div class="eyebrow">■ Personal watchlist / Tape 007</div>
+                <h1>My Watchlist</h1>
+
+                <p class="lead">
+                    Every horror fan has a list of movies they haven't gotten around to watching. Build your own watchlist, track what you've seen, and discover what should be next on your shelf.
+                </p>
+
+                <p id="watchlist-feedback"
+                   class="form-message success ui-body-c"
+                   role="status"
+                   aria-live="polite"></p>
+
+                <div class="watchlist-summary" aria-live="polite">
+                    <div class="watchlist-stat ui-body-a">
+                        <span class="watchlist-stat-label">Total Movies</span>
+                        <span id="stat-total" class="watchlist-stat-value">0</span>
+                    </div>
+                    <div class="watchlist-stat ui-body-a">
+                        <span class="watchlist-stat-label">Watched</span>
+                        <span id="stat-watched" class="watchlist-stat-value">0</span>
+                    </div>
+                    <div class="watchlist-stat ui-body-a">
+                        <span class="watchlist-stat-label">Unwatched</span>
+                        <span id="stat-unwatched" class="watchlist-stat-value">0</span>
+                    </div>
+                </div>
+
+                <p class="watchlist-toolbar">
+                    <a href="#add-to-watchlist"
+                       id="add-watchlist-btn"
+                       class="vcr-submit" data-theme="b"
+                       data-role="button"
+                       data-icon="plus">Add to Watchlist</a>
+                </p>
+
+                <div id="watchlist-empty" class="watchlist-empty" hidden>
+                    <p>
+                        Your watchlist is empty. Add a horror movie to start building your next movie night.
+                    </p>
+                    <a href="#add-to-watchlist"
+                       class="vcr-submit" data-theme="b"
+                       data-role="button"
+                       data-icon="plus">Add to Watchlist</a>
+                </div>
+
+                <ul id="watchlist-movies"
+                    data-role="listview"
+                    data-filter="true"
+                    data-filter-placeholder="Search your watchlist..."
+                    data-inset="true"
+                    class="resource-list watchlist-list">
+                </ul>
+
+                <aside class="note">
+                    Your watchlist is saved locally in this browser. It is not shared across devices and may be removed if you clear your browser's website data.
+                </aside>
+
+            </main>
+
+            <footer class="footer ui-bar-a" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Add / Edit Watchlist Entry -->
+    <div data-role="page"
+         id="add-to-watchlist"
+         class="vault-page"
+         data-theme="a"
+         data-title="The Video Vault | Add to Watchlist">
+
+        <div class="shell vault-shell">
+
+            <header class="top ui-bar-a" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-content ui-body-a" role="main">
+
+                <div class="feature-toolbar">
+                    <a href="#watchlist"
+                       class="watchlist-back feature-back"
+                       data-rel="back"
+                       data-icon="back"
+                       data-role="button"
+                       data-inline="true">Back</a>
+                </div>
+
+                <div class="eyebrow">▶ New watchlist entry / Record</div>
+                <h1 id="watchlist-form-heading">Add to Watchlist</h1>
+
+                <p class="lead">
+                    Found something worth watching? Add it to your personal horror watchlist.
+                </p>
+
+                <form id="watchlist-form"
+                      class="suggestion-form watchlist-form ui-body-a"
+                      action="#"
+                      method="post"
+                      data-ajax="false"
+                      novalidate>
+
+                    <input type="hidden" id="movie-id" name="movie-id" value="">
+
+                    <p class="required-note">Required fields are marked with an asterisk.</p>
+
+                    <div class="field" id="wl-title-field">
+                        <label for="wl-movie-title">
+                            Movie Title <abbr title="required">*</abbr>
+                        </label>
+                        <input type="text"
+                               id="wl-movie-title"
+                               name="movie-title"
+                               required
+                               aria-required="true"
+                               maxlength="120"
+                               autocomplete="off"
+                               placeholder="Enter the movie title"
+                               data-clear-btn="true"
+                               aria-describedby="wl-title-hint">
+                        <p class="field-hint" id="wl-title-hint">
+                            Required. Up to 120 characters.
+                        </p>
+                    </div>
+
+                    <div class="field" id="wl-year-field">
+                        <label for="wl-release-year">
+                            Release Year <abbr title="required">*</abbr>
+                        </label>
+                        <input type="number"
+                               id="wl-release-year"
+                               name="release-year"
+                               required
+                               aria-required="true"
+                               inputmode="numeric"
+                               min="1888"
+                               max="2026"
+                               step="1"
+                               placeholder="1988"
+                               aria-describedby="wl-year-hint">
+                        <p class="field-hint" id="wl-year-hint">
+                            Use a four-digit year from 1888 through this year.
+                        </p>
+                    </div>
+
+                    <div class="field" id="wl-genre-field">
+                        <label for="wl-subgenre">
+                            Horror Subgenre <abbr title="required">*</abbr>
+                        </label>
+                        <select id="wl-subgenre"
+                                name="subgenre"
+                                required
+                                aria-required="true"
+                                aria-describedby="wl-genre-hint">
+                            <option value="" selected>Select a subgenre</option>
+                            <option value="Slasher">Slasher</option>
+                            <option value="Zombie Horror">Zombie Horror</option>
+                            <option value="Body Horror">Body Horror</option>
+                            <option value="Supernatural Horror">Supernatural Horror</option>
+                            <option value="Creature Feature">Creature Feature</option>
+                            <option value="Horror Comedy">Horror Comedy</option>
+                            <option value="Anthology Horror">Anthology Horror</option>
+                            <option value="Vampire Horror">Vampire Horror</option>
+                            <option value="Psychological Horror">Psychological Horror</option>
+                            <option value="Science Fiction Horror">Science Fiction Horror</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <p class="field-hint" id="wl-genre-hint">
+                            Choose the subgenre that best fits the movie.
+                        </p>
+                    </div>
+
+                    <div class="field" id="wl-priority-field">
+                        <fieldset data-role="controlgroup" data-type="horizontal">
+                            <legend>
+                                Watch Priority <abbr title="required">*</abbr>
+                            </legend>
+                            <input type="radio"
+                                   name="watch-priority"
+                                   id="priority-low"
+                                   value="low">
+                            <label for="priority-low">Low</label>
+                            <input type="radio"
+                                   name="watch-priority"
+                                   id="priority-normal"
+                                   value="normal"
+                                   checked>
+                            <label for="priority-normal">Normal</label>
+                            <input type="radio"
+                                   name="watch-priority"
+                                   id="priority-high"
+                                   value="high">
+                            <label for="priority-high">High</label>
+                        </fieldset>
+                        <p class="field-hint" id="wl-priority-hint">
+                            How soon do you want to watch this movie?
+                        </p>
+                    </div>
+
+                    <div class="field" id="wl-notes-field">
+                        <label for="wl-notes">
+                            Personal Notes
+                            <span class="optional">Optional</span>
+                        </label>
+                        <textarea id="wl-notes"
+                                  name="notes"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="Why do you want to watch this movie?"
+                                  aria-describedby="wl-notes-hint"></textarea>
+                        <p class="field-hint" id="wl-notes-hint">
+                            Optional. Up to 1000 characters.
+                        </p>
+                    </div>
+
+                    <div class="field" id="wl-watched-field">
+                        <fieldset data-role="controlgroup">
+                            <legend>Already Watched</legend>
+                            <input type="checkbox"
+                                   name="already-watched"
+                                   id="wl-already-watched"
+                                   value="1">
+                            <label for="wl-already-watched">I have already watched this movie</label>
+                        </fieldset>
+                    </div>
+
+                    <div id="watchlist-form-feedback"
+                         class="form-message error"
+                         role="alert"
+                         aria-live="assertive"></div>
+
+                    <button type="submit" id="watchlist-submit" class="vcr-submit" data-theme="b">
+                        Add to Watchlist
+                    </button>
+
+                </form>
+
+            </main>
+
+            <footer class="footer ui-bar-a" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+</body>
+</html>

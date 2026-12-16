@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>The Video Vault | Bonus Features</title>
+
+    <link rel="stylesheet" href="themes/video-vault-theme.min.css">
+    <link rel="stylesheet" href="themes/jquery.mobile.icons.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile.structure-1.4.5.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!--
+        mobileinit has to run before jQuery Mobile binds its own click handler.
+        The Back control uses data-rel="back" when the previous page is inside
+        this document. Otherwise the link's href opens the landing page.
+    -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script>
+        $(document).on("mobileinit", function () {
+            $(document).on("click", "a.feature-back", function (event) {
+                var history = $.mobile.navigate && $.mobile.navigate.history;
+                var previous = null;
+                var url = "";
+                var hash = "";
+                var sameDocument = false;
+
+                if (event.which > 1 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                    return;
+                }
+
+                if (history && history.activeIndex > 0 && history.stack) {
+                    previous = history.stack[history.activeIndex - 1];
+                }
+
+                if (previous) {
+                    url = String(previous.url || "");
+                    hash = String(previous.hash || "");
+                    sameDocument = url.indexOf("bonus.html") !== -1 ||
+                        hash.indexOf("bonus") !== -1 ||
+                        hash.indexOf("behind-the-screams") !== -1 ||
+                        hash.indexOf("vhs-era") !== -1 ||
+                        hash.indexOf("masters-of-horror") !== -1;
+                }
+
+                if (sameDocument) {
+                    return;
+                }
+
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                $.mobile.changePage($(this).attr("href") || "#bonus", {
+                    reverse: true,
+                    changeHash: true
+                });
+            });
+        });
+    </script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Landing page -->
+    <div data-role="page"
+         id="bonus"
+         class="vault-page"
+         data-theme="c"
+         data-title="The Video Vault | Bonus Features">
+
+        <div class="shell vault-shell">
+
+            <header class="top ui-bar-c" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <!-- Separate documents leave jQuery Mobile. The three panels below stay internal. -->
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-content ui-body-c" role="main">
+
+                <div class="eyebrow">■ Bonus material / Tape 006</div>
+                <h1>Bonus Features</h1>
+
+                <p class="lead">
+                    There's more to horror than what happens on screen. Explore the practical effects, home video history, and filmmakers behind some of the movies featured in The Video Vault.
+                </p>
+
+                <nav class="bonus-nav" aria-label="Bonus features">
+                    <a class="bonus-panel ui-body-c" href="#behind-the-screams">
+                        <span class="bonus-kicker">Practical effects</span>
+                        <h2>Behind the Screams</h2>
+                        <p>Practical effects, makeup, and movie monsters.</p>
+                        <span class="bonus-go" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="bonus-panel ui-body-c" href="#vhs-era">
+                        <span class="bonus-kicker">Home video</span>
+                        <h2>The VHS Era</h2>
+                        <p>Video rental stores, cover artwork, and home video nostalgia.</p>
+                        <span class="bonus-go" aria-hidden="true">→</span>
+                    </a>
+
+                    <a class="bonus-panel ui-body-c" href="#masters-of-horror">
+                        <span class="bonus-kicker">Director profiles</span>
+                        <h2>Masters of Horror</h2>
+                        <p>The filmmakers behind some of horror's greatest classics.</p>
+                        <span class="bonus-go" aria-hidden="true">→</span>
+                    </a>
+                </nav>
+
+                <section class="featured-filmmakers" aria-labelledby="filmmakers-heading">
+                    <h2 id="filmmakers-heading">Featured Filmmakers</h2>
+                    <p>Meet the filmmakers behind the nightmares featured in The Video Vault.</p>
+                    <div class="ui-grid-d filmmakers-grid">
+                        <article class="ui-block-a filmmaker-card ui-body-c">
+                            <h3>John Carpenter</h3>
+                            <ul>
+                                <li>Halloween (1978)</li>
+                                <li>The Thing (1982)</li>
+                            </ul>
+                            <p class="vault-metadata">2 films in the Vault</p>
+                        </article>
+                        <article class="ui-block-b filmmaker-card ui-body-c">
+                            <h3>George A. Romero</h3>
+                            <ul>
+                                <li>Creepshow (1982)</li>
+                            </ul>
+                            <p class="vault-metadata">1 film in the Vault</p>
+                        </article>
+                        <article class="ui-block-c filmmaker-card ui-body-c">
+                            <h3>Stuart Gordon</h3>
+                            <ul>
+                                <li>Re-Animator (1985)</li>
+                            </ul>
+                            <p class="vault-metadata">1 film in the Vault</p>
+                        </article>
+                        <article class="ui-block-d filmmaker-card ui-body-c">
+                            <h3>Dan O'Bannon</h3>
+                            <ul>
+                                <li>The Return of the Living Dead (1985)</li>
+                            </ul>
+                            <p class="vault-metadata">1 film in the Vault</p>
+                        </article>
+                        <article class="ui-block-e filmmaker-card ui-body-c">
+                            <h3>Tom McLoughlin</h3>
+                            <ul>
+                                <li>Friday the 13th Part VI: Jason Lives (1986)</li>
+                            </ul>
+                            <p class="vault-metadata">1 film in the Vault</p>
+                        </article>
+                    </div>
+                    <p><a href="#masters-of-horror">Explore Masters of Horror</a></p>
+                </section>
+
+            </main>
+
+            <footer class="footer ui-bar-c" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Practical effects -->
+    <div data-role="page"
+         id="behind-the-screams"
+         class="vault-page"
+         data-theme="c"
+         data-title="The Video Vault | Behind the Screams">
+
+        <div class="shell vault-shell">
+
+            <header class="top ui-bar-c" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-content ui-body-c" role="main">
+
+                <div class="feature-toolbar">
+                    <a href="#bonus"
+                       class="feature-back"
+                       data-rel="back"
+                       data-icon="back"
+                       data-role="button"
+                       data-inline="true">Back</a>
+                </div>
+
+                <div class="eyebrow">■ Special feature / Practical effects</div>
+                <h1>Behind the Screams</h1>
+
+                <p class="lead">
+                    Practical effects gave late-1970s and 1980s horror a physical presence.
+                    Makeup, prosthetics, and creatures built for the camera are a big part of
+                    why those movies still feel so unsettling.
+                </p>
+
+                <div class="feature-stack">
+
+                    <article class="info-panel feature-block ui-body-c">
+                        <div class="cover">
+                            <img src="images/thing.jpg"
+                                 alt="The Thing VHS cover">
+                        </div>
+                        <div class="feature-copy">
+                            <h2>The Thing (1982)</h2>
+                            <p>
+                                Rob Bottin's creature work on The Thing is a landmark of practical
+                                horror. Animatronics, prosthetics, and mechanical effects were used
+                                to stage the film's transformations in front of the camera, so the
+                                results feel disturbingly solid. Those effects are still a reference
+                                point for body horror.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="info-panel feature-block ui-body-c">
+                        <div class="cover">
+                            <img src="images/creepshow.jpg"
+                                 alt="Creepshow VHS cover">
+                        </div>
+                        <div class="feature-copy">
+                            <h2>Creepshow (1982)</h2>
+                            <p>
+                                Tom Savini's makeup and practical effects give Creepshow its
+                                ghoulish punch. The gore and creature work sit inside the film's
+                                bright, panel-like comic book look, so the scares play as both
+                                gruesome and deliberately stylized.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="info-panel feature-block ui-body-c">
+                        <div class="cover">
+                            <img src="images/reanimator.jpg"
+                                 alt="Re-Animator VHS cover">
+                        </div>
+                        <div class="feature-copy">
+                            <h2>Re-Animator (1985)</h2>
+                            <p>
+                                Re-Animator uses practical makeup and gore to hold together a story
+                                that is frightening and grimly funny at the same time. The effects
+                                keep the laboratory horrors vivid while the film's tone pushes the
+                                same scenes toward dark comedy.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+            </main>
+
+            <footer class="footer ui-bar-c" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Home video -->
+    <div data-role="page"
+         id="vhs-era"
+         class="vault-page"
+         data-theme="c"
+         data-title="The Video Vault | The VHS Era">
+
+        <div class="shell vault-shell">
+
+            <header class="top ui-bar-c" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-content ui-body-c" role="main">
+
+                <div class="feature-toolbar">
+                    <a href="#bonus"
+                       class="feature-back"
+                       data-rel="back"
+                       data-icon="back"
+                       data-role="button"
+                       data-inline="true">Back</a>
+                </div>
+
+                <section class="hero">
+                    <div>
+                        <div class="eyebrow">■ Special feature / Home video</div>
+                        <h1>The VHS Era</h1>
+
+                        <p class="lead">
+                            Before a movie lived on a hard drive, it lived on a shelf. VHS turned
+                            horror into something you could rent, rewind, and watch after the rest
+                            of the house had gone quiet.
+                        </p>
+                    </div>
+
+                    <div class="hero-art" aria-label="Illustration of a vintage VHS cassette">
+                        <div class="tape">
+                            <div class="tape-label">
+                                THE VIDEO VAULT<br>
+                                HOME VIDEO · VHS ERA
+                            </div>
+
+                            <div class="reels">
+                                <div class="reel"></div>
+                                <div class="reel"></div>
+                            </div>
+
+                            <div class="eyebrow">VHS · SP · 120</div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="era-stack">
+
+                    <article class="info-panel ui-body-c">
+                        <h2>The Rise of Home Video</h2>
+                        <p>
+                            VHS changed movie night by moving it into the living room. Instead of
+                            waiting on a theater run or a television broadcast, people could rent
+                            or buy a tape and watch it when they wanted. Horror, which already
+                            thrived on late shows and word of mouth, found another life on cassette.
+                        </p>
+                    </article>
+
+                    <article class="info-panel ui-body-c">
+                        <h2>The Neighborhood Video Store</h2>
+                        <p>
+                            The neighborhood video store was a weekly stop. Rows of worn cases, a
+                            counter full of late-fee warnings, and a horror section that felt a
+                            little more off-limits than the rest of the aisle. Browsing those
+                            shelves was half the fun, especially when the covers were louder than
+                            the store itself.
+                        </p>
+                    </article>
+
+                    <article class="info-panel ui-body-c">
+                        <h2>Cover Art That Sold the Scare</h2>
+                        <p>
+                            A strong VHS cover had to do the work of a trailer in one glance.
+                            Painted monsters, screaming titles, and lurid taglines helped a horror
+                            tape stand out on a crowded rental wall. For a lot of viewers, the
+                            artwork was the first scare, and the reason a case left the shelf.
+                        </p>
+                    </article>
+
+                    <article class="info-panel ui-body-c">
+                        <h2>Discovering Horror Before the Internet</h2>
+                        <p>
+                            Without a search bar, unfamiliar movies turned up slowly: a striking
+                            cover, a friend's recommendation, a trailer in front of something else,
+                            or twenty minutes of wandering the horror aisle. That kind of browsing
+                            is what this collection is here to remember.
+                        </p>
+                    </article>
+
+                </div>
+
+            </main>
+
+            <footer class="footer ui-bar-c" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Director profiles -->
+    <div data-role="page"
+         id="masters-of-horror"
+         class="vault-page"
+         data-theme="c"
+         data-title="The Video Vault | Masters of Horror">
+
+        <div class="shell vault-shell">
+
+            <header class="top ui-bar-c" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <main class="content ui-content ui-body-c" role="main">
+
+                <div class="feature-toolbar">
+                    <a href="#bonus"
+                       class="feature-back"
+                       data-rel="back"
+                       data-icon="back"
+                       data-role="button"
+                       data-inline="true">Back</a>
+                </div>
+
+                <div class="eyebrow">■ Special feature / Director profiles</div>
+                <h1>Masters of Horror</h1>
+
+                <p class="lead">
+                    Five directors are represented on the shelf. Each one left a different mark,
+                    from pure suspense to comic-book chills and jokes told with a straight face.
+                </p>
+
+                <div class="director-grid">
+
+                    <article class="info-panel director-card ui-body-c">
+                        <h2>John Carpenter</h2>
+                        <p class="film-label">Featured films</p>
+                        <ul class="film-list">
+                            <li>Halloween (1978)</li>
+                            <li>The Thing (1982)</li>
+                        </ul>
+                        <p>
+                            Carpenter's horror is built on atmosphere. Patient pacing, wide frames,
+                            and a score that tightens the quiet made Halloween a model for the
+                            slasher, and The Thing a benchmark for isolation and paranoia. His
+                            influence shows up in the genre's sense of suspense.
+                        </p>
+                    </article>
+
+                    <article class="info-panel director-card ui-body-c">
+                        <h2>George A. Romero</h2>
+                        <p class="film-label">Featured film</p>
+                        <ul class="film-list">
+                            <li>Creepshow (1982)</li>
+                        </ul>
+                        <p>
+                            Romero reshaped horror cinema, especially stories about the living
+                            dead, and brought that authority to Creepshow. The film is a
+                            collaboration with Stephen King: King wrote it, and Romero directed
+                            a tribute to the gruesome, brightly colored horror comics they both loved.
+                        </p>
+                    </article>
+
+                    <article class="info-panel director-card ui-body-c">
+                        <h2>Stuart Gordon</h2>
+                        <p class="film-label">Featured film</p>
+                        <ul class="film-list">
+                            <li>Re-Animator (1985)</li>
+                        </ul>
+                        <p>
+                            Gordon treated Lovecraftian horror as something that could be grotesque
+                            and funny in the same scene. Re-Animator pairs practical effects with
+                            deadpan medical mayhem, so the movie is shocking and comic at once.
+                        </p>
+                    </article>
+
+                    <article class="info-panel director-card ui-body-c">
+                        <h2>Dan O'Bannon</h2>
+                        <p class="film-label">Featured film</p>
+                        <ul class="film-list">
+                            <li>The Return of the Living Dead (1985)</li>
+                        </ul>
+                        <p>
+                            O'Bannon's The Return of the Living Dead sets zombies beside punk
+                            culture and lets the joke and the threat share the frame. The result
+                            is zombie horror with a dark comic streak: fast, loud, and knowingly
+                            over the top.
+                        </p>
+                    </article>
+
+                    <article class="info-panel director-card ui-body-c">
+                        <h2>Tom McLoughlin</h2>
+                        <p class="film-label">Featured film</p>
+                        <ul class="film-list">
+                            <li>Friday the 13th Part VI: Jason Lives (1986)</li>
+                        </ul>
+                        <p>
+                            McLoughlin's Friday the 13th Part VI: Jason Lives knows the slasher
+                            rules and enjoys them. Gothic atmosphere, a resurrected Jason, and a
+                            streak of humor sit side by side, so the film works as both a campfire
+                            story and a wink at the genre.
+                        </p>
+                    </article>
+
+                </div>
+
+            </main>
+
+            <footer class="footer ui-bar-c" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+</body>
+</html>

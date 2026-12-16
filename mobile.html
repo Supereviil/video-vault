@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>The Video Vault | Suggest a Movie</title>
+
+    <link rel="stylesheet" href="themes/video-vault-theme.min.css">
+    <link rel="stylesheet" href="themes/jquery.mobile.icons.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile.structure-1.4.5.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery and jQuery Mobile scripts -->
+    <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Main Page Container -->
+    <div data-role="page" id="suggest-page" class="vault-page" data-theme="a">
+
+        <div class="shell vault-shell">
+
+            <!-- Header -->
+            <header class="top ui-bar-a" data-role="header">
+                <div class="brand">
+                    The Video Vault
+                    <small>Personal Horror Archive · Est. 1980-something</small>
+                </div>
+
+                <div class="status">
+                    <span class="led"></span>TRACKING<br>
+                    SP · HORROR
+                </div>
+            </header>
+
+            <nav class="nav" aria-label="Main navigation">
+                <a class="ui-btn ui-btn-b" href="index.html" data-ajax="false">Home</a>
+                <a class="ui-btn ui-btn-b" href="collection.html" data-ajax="false">My Collection</a>
+                <a class="ui-btn ui-btn-b" href="details.html" data-ajax="false">Movie Spotlight</a>
+                <a class="ui-btn ui-btn-b" href="links.html" data-ajax="false">Resources</a>
+                <a class="ui-btn ui-btn-b active" aria-current="page" href="mobile.html" data-ajax="false">Suggest a Movie</a>
+                <a class="ui-btn ui-btn-b" href="bonus.html" data-ajax="false">Bonus Features</a>
+                <a class="ui-btn ui-btn-b" href="watchlist.html" data-ajax="false">My Watchlist</a>
+                <a class="ui-btn ui-btn-b" href="favorites.html" data-ajax="false">My Favorites</a>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="content ui-content ui-body-a" data-role="main">
+
+                <div class="eyebrow">▶ Suggestion tape / 005</div>
+                <h1>Expand the Vault</h1>
+
+                <p class="lead">
+                    Know a horror movie that deserves a spot on the shelf? Submit a recommendation and help expand The Video Vault.
+                </p>
+
+                <aside class="note">
+                    <strong>Demonstration only:</strong>
+                    This form does not store anything. Your suggestion is not permanently saved, and it disappears when you leave the page.
+                </aside>
+
+                <form id="suggestion-form"
+                      class="suggestion-form ui-body-a"
+                      action="#"
+                      method="post"
+                      data-ajax="false"
+                      novalidate>
+                    <p class="required-note">Required fields are marked with an asterisk.</p>
+
+                    <div class="field" id="title-field">
+                        <label for="movie-title">
+                            Movie Title <abbr title="required">*</abbr>
+                        </label>
+                        <input type="text"
+                               id="movie-title"
+                               name="movie-title"
+                               required
+                               aria-required="true"
+                               maxlength="120"
+                               autocomplete="off"
+                               placeholder="Enter the movie title"
+                               data-clear-btn="true">
+                    </div>
+
+                    <div class="field" id="year-field">
+                        <label for="release-year">
+                            Release Year <abbr title="required">*</abbr>
+                        </label>
+                        <input type="number"
+                               id="release-year"
+                               name="release-year"
+                               required
+                               aria-required="true"
+                               inputmode="numeric"
+                               min="1888"
+                               max="2026"
+                               step="1"
+                               placeholder="1986"
+                               aria-describedby="year-hint">
+                        <p class="field-hint" id="year-hint">
+                            Use a four-digit year from 1888 through this year.
+                        </p>
+                    </div>
+
+                    <div class="field" id="genre-field">
+                        <label for="subgenre">
+                            Horror Subgenre <abbr title="required">*</abbr>
+                        </label>
+                        <select id="subgenre"
+                                name="subgenre"
+                                required
+                                aria-required="true">
+                            <option value="" selected>Select a subgenre</option>
+                            <option value="Slasher">Slasher</option>
+                            <option value="Zombie Horror">Zombie Horror</option>
+                            <option value="Body Horror">Body Horror</option>
+                            <option value="Supernatural Horror">Supernatural Horror</option>
+                            <option value="Creature Feature">Creature Feature</option>
+                            <option value="Horror Comedy">Horror Comedy</option>
+                            <option value="Anthology Horror">Anthology Horror</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field" id="reason-field">
+                        <label for="vault-reason">
+                            Why It Belongs in the Vault
+                            <span class="optional">Optional</span>
+                        </label>
+                        <textarea id="vault-reason"
+                                  name="vault-reason"
+                                  rows="4"
+                                  placeholder="Tell us why this movie deserves a spot on the shelf"></textarea>
+                    </div>
+
+                    <div id="form-feedback"
+                         class="form-message error"
+                         role="alert"
+                         aria-live="assertive"></div>
+
+                    <button type="submit" id="submit-suggestion" class="vcr-submit" data-theme="b">
+                        Submit Suggestion
+                    </button>
+
+                    <p id="confirmation"
+                       class="form-message success ui-body-c"
+                       role="status"
+                       aria-live="polite"></p>
+                </form>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer ui-bar-a" data-role="footer">
+                <span>© 2026 THE VIDEO VAULT · PERSONAL COLLECTION</span>
+                <span>BE KIND · REWIND</span>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        /*
+            Demonstration handler only. Nothing is sent to a server.
+            User text is inserted with .text() so it cannot be treated as HTML.
+        */
+        $(function () {
+            var currentYear = new Date().getFullYear();
+            var $year = $("#release-year");
+            var $genre = $("#subgenre");
+
+            $year.attr("max", currentYear);
+            $("#year-hint").text("Use a four-digit year from 1888 through " + currentYear + ".");
+
+            $("#suggestion-form").on("submit", function (event) {
+                event.preventDefault();
+
+                var title = $.trim($("#movie-title").val());
+                var yearText = $.trim($year.val());
+                var year = Number(yearText);
+                var genre = $genre.val();
+                var errors = [];
+                var $feedback = $("#form-feedback");
+                var $confirmation = $("#confirmation");
+
+                $(".field").removeClass("is-invalid");
+                $("#movie-title, #release-year, #subgenre").attr("aria-invalid", "false");
+
+                if (!title) {
+                    errors.push("Enter a movie title.");
+                    $("#title-field").addClass("is-invalid");
+                    $("#movie-title").attr("aria-invalid", "true");
+                }
+
+                if (!yearText) {
+                    errors.push("Enter a release year.");
+                    $("#year-field").addClass("is-invalid");
+                    $year.attr("aria-invalid", "true");
+                } else if (!/^\d{4}$/.test(yearText) || year < 1888 || year > currentYear) {
+                    errors.push("Enter a reasonable four-digit release year from 1888 through " + currentYear + ".");
+                    $("#year-field").addClass("is-invalid");
+                    $year.attr("aria-invalid", "true");
+                }
+
+                if (!genre) {
+                    errors.push("Select a horror subgenre.");
+                    $("#genre-field").addClass("is-invalid");
+                    $genre.attr("aria-invalid", "true");
+                }
+
+                if (errors.length) {
+                    var $list = $("<ul></ul>");
+
+                    $confirmation.text("");
+                    $.each(errors, function (index, message) {
+                        $list.append($("<li></li>").text(message));
+                    });
+                    $feedback.empty().append($list);
+                    return;
+                }
+
+                $feedback.empty();
+                $confirmation.text(
+                    "Thanks for your recommendation! " + title + " has been submitted for consideration."
+                );
+
+                this.reset();
+
+                if ($genre.data("mobile-selectmenu")) {
+                    $genre.selectmenu("refresh");
+                }
+
+                $(this).find("input, textarea").trigger("change");
+            });
+        });
+    </script>
+
+</body>
+</html>
