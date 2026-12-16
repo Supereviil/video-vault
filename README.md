@@ -43,7 +43,7 @@ video-vault/
     └── images/             Screenshots used in the manual
 ```
 
-The application is served from the project root. GitHub Pages can serve the standalone Operator’s Manual from `/docs`.
+The application is served from the project root. GitHub Pages serves the standalone Operator’s Manual from `/docs`.
 
 ## Running locally
 
@@ -65,9 +65,11 @@ The original ThemeRoller export lives in `themes/`. Application-specific layouts
 
 ## Deployment
 
-- Planned production application on Rasmussen SOTD. [The Video Vault](http://sotd.us/oliverhigginbotham/mad/week6/index.html)
-- Project repository destination. [Supereviil/video-vault](https://github.com/Supereviil/video-vault)
-- Planned GitHub Pages documentation. [The Video Vault: Operator’s Manual](https://supereviil.github.io/video-vault/)
+The production application and Operator’s Manual are live and were manually verified by the project owner.
+
+- Live production application on Rasmussen SOTD. [The Video Vault](http://sotd.us/oliverhigginbotham/mad/week6/index.html)
+- GitHub project repository. [Supereviil/video-vault](https://github.com/Supereviil/video-vault)
+- Live Operator’s Manual on GitHub Pages. [The Video Vault: Operator’s Manual](https://supereviil.github.io/video-vault/)
 
 ## Limitations
 
